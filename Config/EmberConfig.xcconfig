@@ -1,0 +1,6 @@
+// Change the app's name, bundle ID or App Group here. Nothing else needs editing.
+APP_DISPLAY_NAME = EmberState
+BUNDLE_ID_PREFIX = com.hvndal.emberstate
+APP_GROUP_ID = group.com.hvndal.emberstate
+// Set your Apple Developer team ID to run on a device.
+DEVELOPMENT_TEAM =

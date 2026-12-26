@@ -1,0 +1,27 @@
+{
+  "identifier": "E0BE0001",
+  "nonRenewingSubscriptions": [],
+  "settings": {},
+  "subscriptionGroups": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6700000001",
+      "localizations": [
+        {
+          "description": "Widgets, Live Activity, Siri, wallpaper and custom pings.",
+          "displayName": "Lifetime Unlock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "lifetime_unlock",
+      "referenceName": "Lifetime Unlock",
+      "type": "NonConsumable"
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

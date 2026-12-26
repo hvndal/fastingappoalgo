@@ -1,0 +1,15 @@
+name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Logic tests
+        run: swift test
+      - name: Build app and widgets
+        run: |
+          set -o pipefail
+          xcodebuild -project EmberState.xcodeproj -scheme EmberState \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning:|BUILD" || { tail -50 build.log; exit 1; }
