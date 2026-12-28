@@ -39,12 +39,12 @@ enum FastController {
 
     private static func start(at date: Date, confirmed: Bool) async -> StartOutcome {
         let snapshot = EmberSnapshot.current()
-        let date = min(date, .now)
+        let newStart = min(date, .now)
         if !confirmed, let start = snapshot.manualStart,
-           EndGuard.startChangeRequiresConfirmation(current: start, proposed: date, now: snapshot.now) {
+           EndGuard.startChangeRequiresConfirmation(current: start, proposed: newStart, now: snapshot.now) {
             return .needsConfirmation(elapsedHours: snapshot.guardElapsedHours)
         }
-        SharedStore.shared.startTime = date
+        SharedStore.shared.startTime = newStart
         await refresh()
         return .started
     }

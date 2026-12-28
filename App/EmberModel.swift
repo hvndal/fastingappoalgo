@@ -55,7 +55,10 @@ final class EmberModel: ObservableObject {
             isConfirmingEnd = true
         } else {
             showEnded()
-            Task { record(await FastController.end()) }
+            Task {
+                let outcome = await FastController.end()
+                record(outcome)
+            }
         }
     }
 
@@ -63,7 +66,10 @@ final class EmberModel: ObservableObject {
     func confirmEndFast() {
         isConfirmingEnd = false
         showEnded()
-        Task { record(await FastController.endAfterConfirmation()) }
+        Task {
+            let outcome = await FastController.endAfterConfirmation()
+            record(outcome)
+        }
     }
 
     func undoEnd() {
