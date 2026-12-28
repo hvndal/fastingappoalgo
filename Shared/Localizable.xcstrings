@@ -1,174 +1,3276 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "1. Open Shortcuts and make a new shortcut.": {},
-    "2. Add \"Get Timeline Wallpaper\" from this app.": {},
-    "3. Add \"Set Wallpaper Photo\" and choose Lock Screen.": {},
-    "36h Reset": {},
-    "4. Run it after you start a fast.": {},
-    "A 24 hour fast once or twice a week.": {},
-    "A fast is already running.": {},
-    "A lock screen image showing when each phase begins.": {},
-    "A plant-based religious fast.": {},
-    "About 25 hours, from evening to nightfall.": {},
-    "About this app": {},
-    "Also called the Warrior pattern.": {},
-    "Alternate day": {},
-    "Always consult your doctor before making health decisions.": {},
-    "Are older and frail, or have a long-term condition": {},
-    "Are pregnant or breastfeeding": {},
-    "Are under 18": {},
-    "Before you start": {},
-    "Bone broth fast": {},
-    "Broth gives some protein and salt.": {},
-    "Cancel": {},
-    "Check Mode": {},
-    "Check with a doctor before fasting if you": {},
-    "Chiptune sounds": {},
-    "Custom": {},
-    "Custom / Rolling": {},
-    "DEEP": {},
-    "Daily": {},
-    "Daniel fast": {},
-    "Dawn to sunset. Change the start to match your day.": {},
-    "Digesting & refueled": {},
-    "Dinner to breakfast, a day and a half later.": {},
-    "Done": {},
-    "Early day": {},
-    "Ekadashi": {},
-    "Electrolytes": {},
-    "Ember buddy": {},
-    "End Fast": {},
-    "Ketones usually rising": {},
-    "Estimate only": {},
-    "Estimate only, not medical advice.": {},
-    "Estimated windows. Not medical advice.": {},
-    "Estimates from elapsed time only. Not medical advice. Check with your doctor.": {},
-    "Extended": {},
-    "Extended fast — keep electrolytes steady": {},
-    "Extended fast. Talk to your doctor first.": {},
-    "FAT BURN": {},
-    "FED": {},
-    "Faint or nearly faint": {},
-    "Fast 14 hours, eat within 10.": {},
-    "Fast 16 hours, eat within 8.": {},
-    "Fast 18 hours, eat within 6.": {},
-    "Fast ended. Enjoy your meal.": {},
-    "Fast ended. Start light — broth or eggs before a heavy meal.": {},
-    "Fast every other day.": {},
-    "Fast started.": {},
-    "Fasting": {},
-    "Fasting Switch": {},
-    "Fasting styles": {},
-    "Fasting-mimicking": {},
-    "Fasts longer than a day carry real risks. Stop and get help if you faint, feel confused, or have chest pain or a racing heart.": {},
-    "Fat fast": {},
-    "Feel confused": {},
-    "Feel severe weakness": {},
-    "Finish eating mid-afternoon, then fast to morning.": {},
-    "Flip the switch after your last bite": {},
-    "Gentle refeed": {},
-    "Get Timeline Wallpaper": {},
-    "Green handheld screen": {},
-    "Have chest pain or a racing heart": {},
-    "Have or had an eating disorder": {},
-    "Have type 1 diabetes, or take insulin or diabetes medicine": {},
-    "Hear the estimated phase of the current fast.": {},
-    "I have medical guidance": {},
-    "I stopped eating earlier": {},
-    "I understand": {},
-    "Insulin & glucose calming": {},
-    "Jain observance. Customs vary widely.": {},
-    "Juice fast": {},
-    "Juice only. Sugary, so the phases here do not apply.": {},
-    "KETOSIS": {},
-    "LOCKED": {},
-    "Last bite": {},
-    "Last meal was carb-heavy": {},
-    "Lent": {},
-    "Lifetime Unlock": {},
-    "Live Activity, widgets and StandBy, Siri and the Action button, timeline wallpaper, green screen and custom ping times. One payment.": {},
-    "Long dry fast. Drink water and get medical advice.": {},
-    "Long seasons that limit certain foods.": {},
-    "Look and feel": {},
-    "Multi-day dry fasts and water fasts beyond 72 hours are deliberately left out.": {},
-    "Navratri": {},
-    "Next phase reached": {},
-    "Nine nights, often with fruit, dairy and special foods.": {},
-    "No fast is running.": {},
-    "No previous purchase found.": {},
-    "No target. The light just follows the clock.": {},
-    "OK": {},
-    "Observed twice a lunar month. Customs vary.": {},
-    "One meal a day, about 23 hours between meals.": {},
-    "Open": {},
-    "Open the app once to read the safety notes first.": {},
-    "Open the app to refresh": {},
-    "Orthodox fasts": {},
-    "Paryushan": {},
-    "Past 72 hours. Please eat and contact a doctor.": {},
-    "Phase changes": {},
-    "Pick your own target, 8 to 72 hours.": {},
-    "Pinch of salt & water if you feel flat. Skip extra salt with blood pressure, kidney or heart trouble.": {},
-    "Ping times": {},
-    "Protein-sparing": {},
-    "RESTING": {},
-    "Ramadan": {},
-    "Reduced meals or giving up a food. Customs vary.": {},
-    "Religious": {},
-    "Religious fast — no drink reminders": {},
-    "Reminders": {},
-    "Restore Purchases": {},
-    "SETTLING": {},
-    "Safety notes": {},
-    "Save or share": {},
-    "Set": {},
-    "Set it automatically": {},
-    "Settings": {},
-    "Several low-calorie, low-protein days. Get medical guidance.": {},
-    "Shifting toward stored fuel": {},
-    "Shifts fat burn and later phases back by 3 hours.": {},
-    "Skip extra salt if you have blood pressure, kidney or heart problems.": {},
-    "Start Fast": {},
-    "Start a fast to see real times. This preview uses the current time.": {},
-    "Start light — broth or eggs before a heavy meal.": {},
-    "Start or end a fast.": {},
-    "Start the fasting timer now.": {},
-    "Stop at sunset, eat again at breakfast.": {},
-    "Stop the fasting timer.": {},
-    "Stop, eat and get help if you": {},
-    "Sunset to breakfast": {},
-    "Talk to your doctor first": {},
-    "Target progress": {},
-    "The purchase could not be verified.": {},
-    "The store is not available right now.": {},
-    "These include food, so the timer phases and reminders do not apply.": {},
-    "This is a very long fast. Consider eating now, and call a doctor if you feel unwell.": {},
-    "This is not a medical app. Phases are estimated windows based on elapsed time. Nothing is measured from your body.": {},
-    "Three lighter or fasting days each week.": {},
-    "Time to check in": {},
-    "Timeline wallpaper": {},
-    "Twelve hours off food, mostly overnight.": {},
-    "Two lighter or fasting days each week.": {},
-    "Unlock": {},
-    "Unlock Lifetime in the app to use this.": {},
-    "Unlock in app": {},
-    "Unlocked. Thank you!": {},
-    "Very low calorie, mostly fat. Get medical guidance.": {},
-    "Very low calorie, mostly protein. Get medical guidance.": {},
-    "Waiting for approval.": {},
-    "Wallpaper preview": {},
-    "Weekly": {},
-    "When did you stop eating?": {},
-    "With some food": {},
-    "Yom Kippur": {},
-    "You're not fasting right now.": {},
-    "Your estimated phase at a glance.": {},
-    "ketones usually rising": {},
-    "in an extended fast": {},
-    "settling down": {},
-    "shifting toward fat burn": {},
-    "still digesting": {}
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@" : {
+
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ %3$@"
+          }
+        }
+      }
+    },
+    "%@ %@ · %@ ago" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ · %3$@ ago"
+          }
+        }
+      }
+    },
+    "%@ No drink reminders." : {
+
+    },
+    "%@ REACHED" : {
+
+    },
+    "%@ at %lldh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ at %2$lldh"
+          }
+        }
+      }
+    },
+    "%@ fast" : {
+
+    },
+    "%@ in" : {
+
+    },
+    "%@ in — %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in — %2$@."
+          }
+        }
+      }
+    },
+    "%@ in. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in. %2$@"
+          }
+        }
+      }
+    },
+    "%@ into your dry fast." : {
+
+    },
+    "%@ into your fast. If you feel faint, confused or very unwell, end your fast and get medical help." : {
+
+    },
+    "%@ left in your %@ window." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ left in your %2$@ window."
+          }
+        }
+      }
+    },
+    "%@ since dawn." : {
+
+    },
+    "%@ since last meal" : {
+
+    },
+    "%@ since sunset." : {
+
+    },
+    "%@ since your last meal" : {
+
+    },
+    "%@ since your last meal." : {
+
+    },
+    "%@ since your last meal. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ since your last meal. %2$@"
+          }
+        }
+      }
+    },
+    "%@ since your last meal. No end time is set, so eat when you're ready." : {
+
+    },
+    "%@ since your last meal. There is no countdown for fasts of 24 hours or more." : {
+
+    },
+    "%@ since your window began" : {
+
+    },
+    "%@ since your window began." : {
+
+    },
+    "%@ until iftar." : {
+
+    },
+    "%@ until your window ends" : {
+
+    },
+    "%@ until your window ends, at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ until your window ends, at %2$@."
+          }
+        }
+      }
+    },
+    "%@ · %@ (est.)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ (est.)"
+          }
+        }
+      }
+    },
+    "%@ · Dawn %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Dawn %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%@ · Dry fast" : {
+
+    },
+    "%@ · Please eat" : {
+
+    },
+    "%@ · Sunset %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Sunset %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%@ · confirm locally" : {
+
+    },
+    "%@ · estimate" : {
+
+    },
+    "%@ · today's times" : {
+
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %lld hours and over, estimate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld hours and over, estimate"
+          }
+        }
+      }
+    },
+    "%@, %lld to %lld hours, estimate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld to %3$lld hours, estimate"
+          }
+        }
+      }
+    },
+    "%@, past your target" : {
+
+    },
+    "%@. Show details" : {
+
+    },
+    "%lld TO %lldH" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld TO %2$lldH"
+          }
+        }
+      }
+    },
+    "%lld TO %lldH · CAUTION" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld TO %2$lldH · CAUTION"
+          }
+        }
+      }
+    },
+    "%lld TO %lldH · MEDICAL SUPERVISION" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld TO %2$lldH · MEDICAL SUPERVISION"
+          }
+        }
+      }
+    },
+    "%lld h" : {
+
+    },
+    "%lld h · day %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld h · day %2$lld"
+          }
+        }
+      }
+    },
+    "%lld h · next day" : {
+
+    },
+    "%lld hours" : {
+
+    },
+    "%lld hours %lld minutes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld hours %2$lld minutes"
+          }
+        }
+      }
+    },
+    "%lld hours %lld minutes since your last meal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld hours %2$lld minutes since your last meal"
+          }
+        }
+      }
+    },
+    "%lld hours %lld minutes until %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld hours %2$lld minutes until %3$@"
+          }
+        }
+      }
+    },
+    "%lld-%lldH" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld-%2$lldH"
+          }
+        }
+      }
+    },
+    "%lldH · END YOUR FAST" : {
+
+    },
+    "%lldH+" : {
+
+    },
+    "%lldh" : {
+
+    },
+    "%lldh %02dm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lldh %2$02dm"
+          }
+        }
+      }
+    },
+    "%lldh %@m" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lldh %2$@m"
+          }
+        }
+      }
+    },
+    "%lldh %lldm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lldh %2$lldm"
+          }
+        }
+      }
+    },
+    "%lldh ago" : {
+
+    },
+    "%lldh into your fast. If you feel faint, confused or very unwell, get medical help." : {
+
+    },
+    "%lldh since dawn. No drink reminders." : {
+
+    },
+    "%lldh since it began. No drink reminders." : {
+
+    },
+    "%lldh since your last meal. Start light: broth or eggs before a heavy meal. If you feel faint, confused or very unwell, get medical help." : {
+
+    },
+    "%lldh so far. No drink reminders." : {
+
+    },
+    "%lldm" : {
+
+    },
+    "+ 1 HOUR" : {
+
+    },
+    "+ 15m" : {
+
+    },
+    "1. Open Shortcuts and make a new shortcut." : {
+
+    },
+    "10 Tevet" : {
+
+    },
+    "15 minutes less" : {
+
+    },
+    "15 minutes more" : {
+
+    },
+    "17 Tammuz" : {
+
+    },
+    "18h in — ketones usually rising." : {
+
+    },
+    "2. Add \"Get Timeline Wallpaper\" from this app." : {
+
+    },
+    "3. Add \"Set Wallpaper Photo\" and choose Lock Screen." : {
+
+    },
+    "30h+" : {
+
+    },
+    "36h Reset" : {
+
+    },
+    "4. Run it after you start a fast." : {
+
+    },
+    "45 minutes before" : {
+
+    },
+    "45 minutes before dawn" : {
+
+    },
+    "72h is the limit." : {
+
+    },
+    "A 24 hour fast once or twice a week." : {
+
+    },
+    "A Christian season before Easter. Some eat one full meal and two small ones on fast days. Many give up one food or habit." : {
+
+    },
+    "A Hindu fast on the 11th day of each lunar fortnight. Some take nothing, some only water or fruit. Many avoid grains." : {
+
+    },
+    "A Hindu festival. People fast in many ways: fruit, dairy and simple foods, or one meal a day." : {
+
+    },
+    "A SEASON OF LESS" : {
+
+    },
+    "A SLOWER START" : {
+
+    },
+    "A TIME TO REFLECT" : {
+
+    },
+    "A TINY LIGHT FOR YOUR FAST" : {
+
+    },
+    "A day earlier" : {
+
+    },
+    "A day later" : {
+
+    },
+    "A fast is already running." : {
+
+    },
+    "A fast of 24 hours or more is never ended by one tap or one phrase. It asks you to confirm." : {
+
+    },
+    "A few days of mostly fatty food, and very little of it." : {
+
+    },
+    "A few days of small, mostly plant meals planned in advance. Often sold as kits." : {
+
+    },
+    "A lock screen image showing when each phase begins." : {
+
+    },
+    "A plant-based religious fast." : {
+
+    },
+    "A plant-only eating period from Christian practice, often 10 or 21 days." : {
+
+    },
+    "A plate" : {
+
+    },
+    "A time" : {
+
+    },
+    "A tiny friend that changes with you" : {
+
+    },
+    "A window lasts up to about a day." : {
+
+    },
+    "ADD A PING" : {
+
+    },
+    "AFTER %lldH %lldM" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "AFTER %1$lldH %2$lldM"
+          }
+        }
+      }
+    },
+    "ALMOST THERE." : {
+
+    },
+    "ASKING THE APP STORE" : {
+
+    },
+    "ASKS FIRST" : {
+
+    },
+    "About" : {
+
+    },
+    "About %@, at nightfall." : {
+
+    },
+    "About 25 hours, from evening to nightfall." : {
+
+    },
+    "About these times" : {
+
+    },
+    "Action button" : {
+
+    },
+    "Add an hour and EmberState will nudge you then." : {
+
+    },
+    "Add the EmberState widget to the StandBy stack." : {
+
+    },
+    "Add your city to see the times." : {
+
+    },
+    "After %lld hours" : {
+
+    },
+    "After a fast this long, eating again can need medical care. Check with a doctor." : {
+
+    },
+    "Also Control Center" : {
+
+    },
+    "Also called the Warrior pattern." : {
+
+    },
+    "Alternate day" : {
+
+    },
+    "An ambient status light that estimates from the time since your last meal. Check with your doctor." : {
+
+    },
+    "An important Jain time. Fasts vary widely, from one meal a day to boiled water in daylight only." : {
+
+    },
+    "Appearance" : {
+
+    },
+    "Apple" : {
+
+    },
+    "Are older and frail" : {
+
+    },
+    "Are pregnant or breastfeeding" : {
+
+    },
+    "Are under 18" : {
+
+    },
+    "Are underweight" : {
+
+    },
+    "Art %lld%% of the way to the embers." : {
+
+    },
+    "Art %lld%% of the way to the flame." : {
+
+    },
+    "Art %lld%% of the way to the spark." : {
+
+    },
+    "Art: the embers." : {
+
+    },
+    "Art: the flame." : {
+
+    },
+    "Art: the meal bowl." : {
+
+    },
+    "Art: the spark." : {
+
+    },
+    "As computed" : {
+
+    },
+    "Ask a doctor first" : {
+
+    },
+    "Ask a doctor first if" : {
+
+    },
+    "Ask a doctor first if you:" : {
+
+    },
+    "Ask your doctor before a long fast if you are pregnant or breastfeeding; have or had an eating disorder; have diabetes; have heart, kidney or liver disease; take regular medicines (especially for blood sugar, blood pressure or heart, water pills, SGLT2 medicines, or any taken with food); are at high risk of bone loss or falls; are underweight or under 18; or are older and frail. If you are breastfeeding or take an SGLT2 medicine, do not fast unless your doctor says so." : {
+
+    },
+    "Ask your doctor before fasting. Many traditions exempt people who are ill." : {
+
+    },
+    "Ask your mosque. You can change this at any time." : {
+
+    },
+    "Asks you to confirm" : {
+
+    },
+    "At %@ hours" : {
+
+    },
+    "At %lld, %lld and %lld hours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At %1$lld, %2$lld and %3$lld hours"
+          }
+        }
+      }
+    },
+    "At 72 hours, or 30 hours without water, we ask you to stop." : {
+
+    },
+    "At any hour, if you feel faint, confused or very unwell, end your fast and get medical help. Do the same if you stay dizzy." : {
+
+    },
+    "At sunset" : {
+
+    },
+    "Ate" : {
+
+    },
+    "Ate / Not eating" : {
+
+    },
+    "BACK" : {
+
+    },
+    "BACK TO STYLES" : {
+
+    },
+    "BEFORE YOU START" : {
+
+    },
+    "BEGINS AT DAWN" : {
+
+    },
+    "BEGINS AT SUNSET" : {
+
+    },
+    "Back" : {
+
+    },
+    "Before dawn" : {
+
+    },
+    "Before fasting, if you:" : {
+
+    },
+    "Before sunset" : {
+
+    },
+    "Before you fast" : {
+
+    },
+    "Before you start" : {
+
+    },
+    "Begins %@" : {
+
+    },
+    "Begins %@ · Ends %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Begins %1$@ · Ends %2$@"
+          }
+        }
+      }
+    },
+    "Begins at %@. Confirm with your rabbi or community. Many traditions exempt people who are ill, pregnant or nursing." : {
+
+    },
+    "Begins the evening of %@" : {
+
+    },
+    "Bone broth fast" : {
+
+    },
+    "Bread" : {
+
+    },
+    "Break your fast now if you" : {
+
+    },
+    "Breaking a 36h+ fast" : {
+
+    },
+    "Broth" : {
+
+    },
+    "Broth gives some protein and salt." : {
+
+    },
+    "Broth or eggs before a heavy meal." : {
+
+    },
+    "Broth or water, slowly." : {
+
+    },
+    "Buttons in the app stay free." : {
+
+    },
+    "CALL FOR HELP" : {
+
+    },
+    "CAUTION · 24H+" : {
+
+    },
+    "CLOSE" : {
+
+    },
+    "CONTINUE" : {
+
+    },
+    "CONTROL CENTER AND ACTION BUTTON" : {
+
+    },
+    "Calculated estimate. Confirm with your mosque." : {
+
+    },
+    "Calculated estimate. Confirm with your rabbi or community." : {
+
+    },
+    "Calculation method" : {
+
+    },
+    "Calls %@" : {
+
+    },
+    "Carb-heavy last meal" : {
+
+    },
+    "Carb-heavy meal %@" : {
+
+    },
+    "Change place" : {
+
+    },
+    "Change the start time" : {
+
+    },
+    "Change the start time?" : {
+
+    },
+    "Change your window" : {
+
+    },
+    "Charge your iPhone on its side" : {
+
+    },
+    "Check %@" : {
+
+    },
+    "Check Mode" : {
+
+    },
+    "Chiptune blip" : {
+
+    },
+    "Choose EmberState" : {
+
+    },
+    "Choose dry or water, and the start and end your family follows." : {
+
+    },
+    "City and fasting times" : {
+
+    },
+    "Close" : {
+
+    },
+    "Common in North America" : {
+
+    },
+    "Confirm locally" : {
+
+    },
+    "Confirm locally. Ill, pregnant or nursing may be exempt." : {
+
+    },
+    "Confirm with your community" : {
+
+    },
+    "Confirm with your mosque, rabbi or community. Many traditions exempt the ill, pregnant or nursing. Not medical advice." : {
+
+    },
+    "Control Center" : {
+
+    },
+    "Counting from now" : {
+
+    },
+    "Custom" : {
+
+    },
+    "Custom / Rolling" : {
+
+    },
+    "Custom fast" : {
+
+    },
+    "Custom ping times" : {
+
+    },
+    "Custom pings" : {
+
+    },
+    "Custom window" : {
+
+    },
+    "DAILY" : {
+
+    },
+    "DATES AHEAD" : {
+
+    },
+    "DAWN" : {
+
+    },
+    "DAWN %@" : {
+
+    },
+    "DAWN TO SUNSET" : {
+
+    },
+    "DEEP" : {
+
+    },
+    "DEEP · 24h+" : {
+
+    },
+    "DEEP · CAUTION · 24H+" : {
+
+    },
+    "DEEP: Liver stores running low" : {
+
+    },
+    "DEEP: Medical supervision needed" : {
+
+    },
+    "DONE" : {
+
+    },
+    "DRY FAST" : {
+
+    },
+    "DRY FAST · CAUTION · 30H+" : {
+
+    },
+    "DRY FAST · NO WATER" : {
+
+    },
+    "Daily" : {
+
+    },
+    "Daniel fast" : {
+
+    },
+    "Dark" : {
+
+    },
+    "Dates" : {
+
+    },
+    "Dawn %@" : {
+
+    },
+    "Dawn %@ · Sunset %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Dawn %1$@ · Sunset %2$@"
+          }
+        }
+      }
+    },
+    "Dawn follows the method you pick. No internet needed." : {
+
+    },
+    "Dawn is at %@. Confirm with your mosque." : {
+
+    },
+    "Dawn to nightfall" : {
+
+    },
+    "Dawn to sunset, every day" : {
+
+    },
+    "Dawn to sunset. Change the start to match your day." : {
+
+    },
+    "Dawn, sunset and nightfall come from your place and the date." : {
+
+    },
+    "Defaults" : {
+
+    },
+    "Digesting & refueled" : {
+
+    },
+    "Digesting and refueled" : {
+
+    },
+    "Digesting your meal" : {
+
+    },
+    "Digestion is winding down. Insulin usually drifts lower, and the liver releases stored sugar and makes some new sugar to keep blood sugar steady. This is much like an ordinary overnight fast." : {
+
+    },
+    "Dinner to breakfast, a day and a half later." : {
+
+    },
+    "Do not fast this long without checking with a doctor first. The liver's sugar store is largely used up, so your body makes more sugar itself, partly by breaking down protein including muscle, and uses more fat and ketones. Stop and get medical help if you faint, feel confused, stay dizzy or notice an irregular heartbeat." : {
+
+    },
+    "Do not use a fasting timer without medical advice if you are pregnant or breastfeeding, have or had an eating disorder, have diabetes, have heart, kidney or liver disease, take regular medicines (especially for blood sugar, blood pressure or heart, water pills, SGLT2 medicines, or any taken with food), are at high risk of bone loss or falls, are underweight, under 18, or older and frail." : {
+
+    },
+    "Done. Counting from %@." : {
+
+    },
+    "Drink water steadily and eat a filling meal." : {
+
+    },
+    "Dry fast" : {
+
+    },
+    "Dry fast, no water" : {
+
+    },
+    "Dry religious fasts use their own screens. At any hour, if you feel faint, confused or very unwell, end your fast and get medical help." : {
+
+    },
+    "Dry window: drink and salt reminders are off." : {
+
+    },
+    "During a dry fast" : {
+
+    },
+    "EATING" : {
+
+    },
+    "EMBER POCKET" : {
+
+    },
+    "EMERGENCY" : {
+
+    },
+    "END" : {
+
+    },
+    "END FAST" : {
+
+    },
+    "END THE FAST" : {
+
+    },
+    "END YOUR FAST, GET MEDICAL HELP" : {
+
+    },
+    "ENDS" : {
+
+    },
+    "EST." : {
+
+    },
+    "ESTIMATES" : {
+
+    },
+    "EXTENDED · TALK TO YOUR DOCTOR FIRST" : {
+
+    },
+    "Earlier" : {
+
+    },
+    "Early day" : {
+
+    },
+    "Eat" : {
+
+    },
+    "Eat something light and talk to your doctor. Get help if faint or confused." : {
+
+    },
+    "Eat when ready" : {
+
+    },
+    "Eat. Get medical advice." : {
+
+    },
+    "Eating" : {
+
+    },
+    "Eating window %lld hours · range 8 to 72" : {
+
+    },
+    "Eating window %lld hours · shortest you can pick" : {
+
+    },
+    "Eating. The timer is off." : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit start time" : {
+
+    },
+    "Eggs" : {
+
+    },
+    "Eggs, soup or a little bread." : {
+
+    },
+    "Egyptian" : {
+
+    },
+    "Egyptian survey authority" : {
+
+    },
+    "Ekadashi" : {
+
+    },
+    "Electrolyte pings" : {
+
+    },
+    "Electrolytes" : {
+
+    },
+    "Ember" : {
+
+    },
+    "Ember buddy" : {
+
+    },
+    "EmberState is not a medical app." : {
+
+    },
+    "EmberState is not a medical app. Its times are estimates." : {
+
+    },
+    "EmberState reads your location once to work out today's times. Nothing is sent anywhere." : {
+
+    },
+    "End Fast" : {
+
+    },
+    "End fast" : {
+
+    },
+    "End fast, I ate" : {
+
+    },
+    "End reminder" : {
+
+    },
+    "End this fast early?" : {
+
+    },
+    "End this long fast?" : {
+
+    },
+    "End today's fast?" : {
+
+    },
+    "End your fast" : {
+
+    },
+    "End your fast and seek medical advice. There is no further stage." : {
+
+    },
+    "Ended %@" : {
+
+    },
+    "Ended %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ended %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Ends %@" : {
+
+    },
+    "Ends %@ · confirm locally" : {
+
+    },
+    "Enjoy your meal." : {
+
+    },
+    "Estimate" : {
+
+    },
+    "Estimate only" : {
+
+    },
+    "Estimated from time only, for food fasts where water is allowed. Dry religious fasts use their own screens. At any hour, if you feel faint, confused or very unwell, end your fast and get medical help." : {
+
+    },
+    "Estimated from time only.\nNot medical advice." : {
+
+    },
+    "Estimated from time only. Not medical advice." : {
+
+    },
+    "Estimated stage: %@" : {
+
+    },
+    "Estimated windows from elapsed time." : {
+
+    },
+    "Estimated windows from elapsed time. Bodies differ." : {
+
+    },
+    "Estimated windows. Not medical advice." : {
+
+    },
+    "Estimated · not medical advice" : {
+
+    },
+    "Estimates from elapsed time only. Not medical advice. Check with your doctor." : {
+
+    },
+    "Everything is unlocked" : {
+
+    },
+    "Everything is unlocked for this Apple Account." : {
+
+    },
+    "Extended" : {
+
+    },
+    "Extended fast — keep electrolytes steady" : {
+
+    },
+    "Extended fast. Talk to your doctor first." : {
+
+    },
+    "FAST FOR" : {
+
+    },
+    "FASTING" : {
+
+    },
+    "FAT BURN" : {
+
+    },
+    "FAT BURN · 12–18h" : {
+
+    },
+    "FAT BURN: Using more fat" : {
+
+    },
+    "FED" : {
+
+    },
+    "FED · 0–5h" : {
+
+    },
+    "FED: Digesting your meal" : {
+
+    },
+    "FIND DAWN AND SUNSET" : {
+
+    },
+    "FOLLOW ALL FAST DAYS" : {
+
+    },
+    "Faint, confused, weak or chest pain? Get help." : {
+
+    },
+    "Fast 14 hours, eat within 10." : {
+
+    },
+    "Fast 16 hours, eat within 8." : {
+
+    },
+    "Fast 18 hours, eat within 6." : {
+
+    },
+    "Fast begins" : {
+
+    },
+    "Fast begins in %@" : {
+
+    },
+    "Fast ended" : {
+
+    },
+    "Fast ends" : {
+
+    },
+    "Fast every other day." : {
+
+    },
+    "Fast in progress" : {
+
+    },
+    "Fast of Esther" : {
+
+    },
+    "Fast of Gedaliah" : {
+
+    },
+    "Fast started" : {
+
+    },
+    "Fast still running" : {
+
+    },
+    "Fasting" : {
+
+    },
+    "Fasting Switch" : {
+
+    },
+    "Fasting style" : {
+
+    },
+    "Fasting styles" : {
+
+    },
+    "Fasting-mimicking" : {
+
+    },
+    "Fasts longer than a day are not for everyone. Start light when you finish." : {
+
+    },
+    "Fat burn %lldh, ketosis %lldh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fat burn %1$lldh, ketosis %2$lldh"
+          }
+        }
+      }
+    },
+    "Fat fast" : {
+
+    },
+    "Feel faint or confused, have chest pain or a racing heart, or feel severe weakness. Call for help." : {
+
+    },
+    "Feeling unwell?" : {
+
+    },
+    "Feeling unwell? When to stop" : {
+
+    },
+    "Finish eating and drinking by %@, when the fast begins." : {
+
+    },
+    "Finish eating mid-afternoon, then fast to morning." : {
+
+    },
+    "Flip the switch after your last bite" : {
+
+    },
+    "Font licences" : {
+
+    },
+    "Food or habit?" : {
+
+    },
+    "For fainting, confusion, a racing or irregular heartbeat, or severe weakness, stop fasting and get emergency help." : {
+
+    },
+    "Forgot to tap?" : {
+
+    },
+    "Free for everyone: the timer, phases, every style, religious times, backdating, reminders, safety notes, buddy and sounds." : {
+
+    },
+    "From %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "From %1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "GO BACK" : {
+
+    },
+    "GOOD TO KNOW" : {
+
+    },
+    "GOT IT" : {
+
+    },
+    "Gentle refeed" : {
+
+    },
+    "Get Timeline Wallpaper" : {
+
+    },
+    "Get help now if" : {
+
+    },
+    "Get your unlock back" : {
+
+    },
+    "Glance without opening" : {
+
+    },
+    "Good to know" : {
+
+    },
+    "Green screen skin" : {
+
+    },
+    "HAPPENING NOW" : {
+
+    },
+    "HEALTH COMES FIRST" : {
+
+    },
+    "HELP" : {
+
+    },
+    "HOLD TO CHANGE" : {
+
+    },
+    "HOLD TO END · I ATE" : {
+
+    },
+    "HOLD · I ATE" : {
+
+    },
+    "HOME SCREEN" : {
+
+    },
+    "Handheld-style glass" : {
+
+    },
+    "Haptics" : {
+
+    },
+    "Have a high risk of bone loss or falls" : {
+
+    },
+    "Have diabetes" : {
+
+    },
+    "Have heart, kidney or liver disease" : {
+
+    },
+    "Have or had an eating disorder" : {
+
+    },
+    "Health comes before the fast. Your community can advise you afterwards." : {
+
+    },
+    "Hear how long until iftar, nightfall or the end of your window." : {
+
+    },
+    "Hear the estimated phase of the current fast." : {
+
+    },
+    "Hidden" : {
+
+    },
+    "Hour by hour" : {
+
+    },
+    "Hour by hour, estimated" : {
+
+    },
+    "How sure is this?" : {
+
+    },
+    "How sure: Good for the general pattern. The exact hour varies." : {
+
+    },
+    "How sure: Good for the general pattern. Timing varies with meal size and content." : {
+
+    },
+    "How sure: Low to moderate. Human data are limited and mostly from small or supervised studies." : {
+
+    },
+    "How sure: Low to moderate. One small study of 20 healthy adults averaged about 21 hours; a review puts the broader shift at about 12 to 36 hours." : {
+
+    },
+    "How sure: Moderate for the general pattern, from small studies. Low for any one person's timing." : {
+
+    },
+    "How sure: Moderate. The direction is well supported, but timing varies a lot between people." : {
+
+    },
+    "How to add one" : {
+
+    },
+    "I ATE" : {
+
+    },
+    "I ATE · END MY FAST" : {
+
+    },
+    "I FEEL OKAY" : {
+
+    },
+    "I UNDERSTAND" : {
+
+    },
+    "I ate" : {
+
+    },
+    "I ate with %@" : {
+
+    },
+    "I have read this" : {
+
+    },
+    "I stopped eating" : {
+
+    },
+    "I stopped eating earlier" : {
+
+    },
+    "I'm done eating" : {
+
+    },
+    "I'm done eating with %@" : {
+
+    },
+    "IFTAR" : {
+
+    },
+    "INFO ONLY · NO TIMER" : {
+
+    },
+    "If you are breastfeeding or take an SGLT2 medicine, do not fast unless your doctor says so." : {
+
+    },
+    "If you are giving something up, no timer is needed." : {
+
+    },
+    "If you eat through the day, no timer is needed." : {
+
+    },
+    "If you feel faint, confused or very unwell, get medical help." : {
+
+    },
+    "If you stop eating at %@" : {
+
+    },
+    "Iftar" : {
+
+    },
+    "Iftar %@ · confirm locally" : {
+
+    },
+    "Iftar in %@" : {
+
+    },
+    "Iftar reminder" : {
+
+    },
+    "Iftar, fast ends" : {
+
+    },
+    "In Settings, choose Action Button, then Controls, then %@." : {
+
+    },
+    "Insulin & glucose calming" : {
+
+    },
+    "Insulin and glucose calming" : {
+
+    },
+    "It is different from ketoacidosis, an emergency in which acid builds up in the blood. Ketoacidosis is best known in diabetes but can also happen without it, for example during breastfeeding, with heavy alcohol use, or with SGLT2 medicines (such as empagliflozin, also prescribed for heart failure and kidney disease). Nausea, vomiting, stomach pain, unusual tiredness or trouble breathing need urgent medical help." : {
+
+    },
+    "It is usually done with medical supervision." : {
+
+    },
+    "It says the next stage was reached until you open the app." : {
+
+    },
+    "It shows on the Lock Screen and in the Dynamic Island." : {
+
+    },
+    "It starts with your fast" : {
+
+    },
+    "I’ve asked my doctor" : {
+
+    },
+    "Jain fasts, rules vary widely" : {
+
+    },
+    "Jain observance. Customs vary widely." : {
+
+    },
+    "Jewish fast days" : {
+
+    },
+    "Juice fast" : {
+
+    },
+    "Juice in place of meals. It is low in protein and can raise blood sugar quickly." : {
+
+    },
+    "Juice only. Sugary, so the phases here do not apply." : {
+
+    },
+    "KEEP FASTING" : {
+
+    },
+    "KETOSIS" : {
+
+    },
+    "KETOSIS · 18–24h" : {
+
+    },
+    "KETOSIS: Ketones usually rising" : {
+
+    },
+    "Karachi" : {
+
+    },
+    "Keep fasting" : {
+
+    },
+    "Kept only on this phone" : {
+
+    },
+    "Ketones usually rising" : {
+
+    },
+    "Ketosis is when, with little sugar coming in, your body breaks down more fat and the liver turns some of it into ketones that the brain and other organs can use as fuel. It builds gradually, a timer cannot detect it, and it is not proof of fat loss or better health." : {
+
+    },
+    "LIVE ACTIVITIES ARE OFF" : {
+
+    },
+    "LOCK SCREEN" : {
+
+    },
+    "LOCKED" : {
+
+    },
+    "LOOK" : {
+
+    },
+    "LOOKING FOR IT" : {
+
+    },
+    "Last bite" : {
+
+    },
+    "Last meal %@" : {
+
+    },
+    "Last shown: %@ · estimate" : {
+
+    },
+    "Last sips" : {
+
+    },
+    "Later" : {
+
+    },
+    "Lent" : {
+
+    },
+    "Lent, Ekadashi, Navratri and more" : {
+
+    },
+    "Light" : {
+
+    },
+    "Live Activity" : {
+
+    },
+    "Live Activity on the Lock Screen" : {
+
+    },
+    "Location" : {
+
+    },
+    "Location is off" : {
+
+    },
+    "Long seasons that limit certain foods." : {
+
+    },
+    "Longer fasts" : {
+
+    },
+    "Longer than a day. Please read this first." : {
+
+    },
+    "MIDDAY" : {
+
+    },
+    "MOON SIGHTING" : {
+
+    },
+    "Many traditions exempt people who are ill, pregnant or nursing, and others too." : {
+
+    },
+    "Many traditions exempt people who are ill, pregnant or nursing." : {
+
+    },
+    "Method" : {
+
+    },
+    "Minor fast" : {
+
+    },
+    "More than 30 hours without water" : {
+
+    },
+    "Multi-day dry fasts and water fasts beyond 72 hours are deliberately left out." : {
+
+    },
+    "Muslim World League" : {
+
+    },
+    "My location" : {
+
+    },
+    "NEXT FAST" : {
+
+    },
+    "NEXT PHASE" : {
+
+    },
+    "NIGHTFALL" : {
+
+    },
+    "NINE NIGHTS" : {
+
+    },
+    "NO LOCATION? NO PROBLEM" : {
+
+    },
+    "NO PINGS YET" : {
+
+    },
+    "NO WATER" : {
+
+    },
+    "NOT EATING" : {
+
+    },
+    "NOT FASTING" : {
+
+    },
+    "NOT THE SAME THING" : {
+
+    },
+    "NOW" : {
+
+    },
+    "Nausea, vomiting, stomach pain, unusual tiredness or trouble breathing need urgent medical help." : {
+
+    },
+    "Navratri" : {
+
+    },
+    "Near %@" : {
+
+    },
+    "Never during a dry fast" : {
+
+    },
+    "Next dawn to sunset fast: %@" : {
+
+    },
+    "Next fast %@ · confirm locally" : {
+
+    },
+    "Next phase reached. Open to refresh." : {
+
+    },
+    "Next: %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Next: %1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "Next: %@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Next: %1$@%2$@"
+          }
+        }
+      }
+    },
+    "Nightfall" : {
+
+    },
+    "Nightfall %@" : {
+
+    },
+    "Nightfall %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Nightfall %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Nightfall %@ · confirm locally" : {
+
+    },
+    "Nightfall in %@" : {
+
+    },
+    "Nightfall was %@" : {
+
+    },
+    "Nine nights, often simple foods" : {
+
+    },
+    "Nine nights, often with fruit, dairy and special foods." : {
+
+    },
+    "No account, no tracking, works offline. Location is used once to work out dawn and sunset times." : {
+
+    },
+    "No account. No history. Works offline." : {
+
+    },
+    "No city matches. Try a larger city nearby." : {
+
+    },
+    "No drink or salt prompts." : {
+
+    },
+    "No fast is running." : {
+
+    },
+    "No food or water" : {
+
+    },
+    "No pings yet" : {
+
+    },
+    "No position yet" : {
+
+    },
+    "No purchase was found for this Apple Account." : {
+
+    },
+    "No target. The light just follows the clock." : {
+
+    },
+    "No times to show" : {
+
+    },
+    "Not a medical app" : {
+
+    },
+    "Not eating" : {
+
+    },
+    "Not fasting" : {
+
+    },
+    "Not medical advice." : {
+
+    },
+    "Not medical advice. Check with your doctor." : {
+
+    },
+    "Not now" : {
+
+    },
+    "Not set" : {
+
+    },
+    "Not sure?" : {
+
+    },
+    "Noted. Start light — broth or eggs before a heavy meal." : {
+
+    },
+    "Noted. Timer stopped at %@." : {
+
+    },
+    "Nothing is saved as history." : {
+
+    },
+    "Nothing to eat or drink. These tips come back when the fast ends." : {
+
+    },
+    "Nothing to restore" : {
+
+    },
+    "Notifications are off" : {
+
+    },
+    "Now %lld hours" : {
+
+    },
+    "OK" : {
+
+    },
+    "ONLY YOM KIPPUR" : {
+
+    },
+    "OPEN" : {
+
+    },
+    "OPEN SETTINGS" : {
+
+    },
+    "OPEN TO REFRESH" : {
+
+    },
+    "OPENS APP" : {
+
+    },
+    "Observed twice a lunar month. Customs vary." : {
+
+    },
+    "Often no meat or dairy" : {
+
+    },
+    "Often one full meal on fast days" : {
+
+    },
+    "Okay. I'm counting from now." : {
+
+    },
+    "On key presses and changes" : {
+
+    },
+    "On medicines?" : {
+
+    },
+    "On now · %@" : {
+
+    },
+    "On the Lock Screen" : {
+
+    },
+    "One hour less" : {
+
+    },
+    "One hour more" : {
+
+    },
+    "One meal a day, about 23 hours between meals." : {
+
+    },
+    "One quiet notification" : {
+
+    },
+    "One-time purchase. No subscription." : {
+
+    },
+    "Open" : {
+
+    },
+    "Open EmberState" : {
+
+    },
+    "Open EmberState and pick your city to get the times." : {
+
+    },
+    "Open EmberState to unlock. The price is shown by the App Store." : {
+
+    },
+    "Open a fast day for its times and reminders." : {
+
+    },
+    "Open it, tap the plus, then add the %@ control." : {
+
+    },
+    "Open the app once to read the safety notes first." : {
+
+    },
+    "Open the app to end" : {
+
+    },
+    "Open the app to refresh." : {
+
+    },
+    "Open the app to start it again. Widgets cover longer fasts." : {
+
+    },
+    "Opens the app, where you hold to end a long fast" : {
+
+    },
+    "Optional. Change them any time in Settings." : {
+
+    },
+    "Orthodox Christian fasts often leave out meat and dairy, and sometimes oil and wine. Some wait until a set time to eat." : {
+
+    },
+    "Orthodox fasts" : {
+
+    },
+    "Other traditions" : {
+
+    },
+    "PART OF UNLOCK" : {
+
+    },
+    "PAUSED FOR YOUR DRY FAST" : {
+
+    },
+    "PAY ONCE. KEEP IT." : {
+
+    },
+    "PENDING" : {
+
+    },
+    "PHASE ALERTS · SILENT" : {
+
+    },
+    "PICK A CITY" : {
+
+    },
+    "PLANT-BASED DAYS" : {
+
+    },
+    "PLEASE EAT" : {
+
+    },
+    "PREVIEW" : {
+
+    },
+    "PURCHASE" : {
+
+    },
+    "PURCHASING…" : {
+
+    },
+    "Page %lld of 4" : {
+
+    },
+    "Paper style" : {
+
+    },
+    "Paryushan" : {
+
+    },
+    "Past 24 hours" : {
+
+    },
+    "Past 24 hours. Check with a doctor first." : {
+
+    },
+    "Past 24 hours. Longer is not better. Check with a doctor before fasting this long." : {
+
+    },
+    "Past 24h · check with a doctor" : {
+
+    },
+    "Past 30 hours without water. Eat, drink and get medical advice." : {
+
+    },
+    "Past 72 hours. Please eat and contact a doctor." : {
+
+    },
+    "Past a day. Longer is not better." : {
+
+    },
+    "Paused during dry fasts. Skip extra salt with blood pressure, kidney or heart problems." : {
+
+    },
+    "People on insulin or some other diabetes medicines can have low blood sugar early in a fast." : {
+
+    },
+    "Phase alerts" : {
+
+    },
+    "Phase note" : {
+
+    },
+    "Phase notes at 12, 18 and 24h" : {
+
+    },
+    "Phase times on your screen" : {
+
+    },
+    "Phrases and setup" : {
+
+    },
+    "Pick a city" : {
+
+    },
+    "Pick a city in the app" : {
+
+    },
+    "Pick a city instead. The times are worked out the same way, on your phone." : {
+
+    },
+    "Pick a city on your iPhone to see times." : {
+
+    },
+    "Pick a size and add it." : {
+
+    },
+    "Pick the one your mosque uses. Each works out dawn a little differently." : {
+
+    },
+    "Pick your city in EmberState to see the times." : {
+
+    },
+    "Pick your own hours" : {
+
+    },
+    "Pick your own start and end" : {
+
+    },
+    "Pick your own start and end." : {
+
+    },
+    "Pick your own target, 8 to 72 hours." : {
+
+    },
+    "Pinch of salt & water if you feel flat." : {
+
+    },
+    "Pinch of salt & water if you feel flat. Skip extra salt with blood pressure, kidney or heart problems." : {
+
+    },
+    "Pinch of salt & water if you feel flat. Skip extra salt with blood pressure, kidney or heart trouble." : {
+
+    },
+    "Pinch of salt and water" : {
+
+    },
+    "Ping times" : {
+
+    },
+    "Pings" : {
+
+    },
+    "Place" : {
+
+    },
+    "Place, method and reminders" : {
+
+    },
+    "Please eat · %@" : {
+
+    },
+    "Please stop now" : {
+
+    },
+    "Press and hold. Letting go early cancels." : {
+
+    },
+    "Preview and Shortcut" : {
+
+    },
+    "Price shown by the App Store. One-time, no subscription." : {
+
+    },
+    "Protein-sparing" : {
+
+    },
+    "Purchase didn’t finish" : {
+
+    },
+    "Purchase restored" : {
+
+    },
+    "QUIET REMINDERS?" : {
+
+    },
+    "Quiet day" : {
+
+    },
+    "READING…" : {
+
+    },
+    "RELIGIOUS" : {
+
+    },
+    "RELIGIOUS FASTS" : {
+
+    },
+    "REMINDERS" : {
+
+    },
+    "REST POINT" : {
+
+    },
+    "RESTING" : {
+
+    },
+    "RESTORE PURCHASES" : {
+
+    },
+    "RESTORING…" : {
+
+    },
+    "RIGHT NOW" : {
+
+    },
+    "RIGHT NOW · CAUTION" : {
+
+    },
+    "Ramadan" : {
+
+    },
+    "Read once, never tracked" : {
+
+    },
+    "Reduced meals or giving up a food. Customs vary." : {
+
+    },
+    "Religious" : {
+
+    },
+    "Religious fast — no drink reminders" : {
+
+    },
+    "Religious fasts" : {
+
+    },
+    "Remind me 1 hour before" : {
+
+    },
+    "Reminders on" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Rest point, eating" : {
+
+    },
+    "Restore Purchases" : {
+
+    },
+    "Restores the start time" : {
+
+    },
+    "Rules vary by family and community. Read a little, then set your own times." : {
+
+    },
+    "Running on stores" : {
+
+    },
+    "SALT AND WATER" : {
+
+    },
+    "SAVE" : {
+
+    },
+    "SAY TO SIRI" : {
+
+    },
+    "SEE UNLOCK" : {
+
+    },
+    "SEE UNLOCK · %@" : {
+
+    },
+    "SET A CUSTOM WINDOW" : {
+
+    },
+    "SET START TIME" : {
+
+    },
+    "SET UP WIDGETS" : {
+
+    },
+    "SETTLING" : {
+
+    },
+    "SETTLING · 5–12h" : {
+
+    },
+    "SETTLING: Running on stores" : {
+
+    },
+    "SINCE DAWN" : {
+
+    },
+    "SINCE IT BEGAN" : {
+
+    },
+    "SINCE LAST MEAL" : {
+
+    },
+    "SKIP" : {
+
+    },
+    "SOUND AND FEEL" : {
+
+    },
+    "STANDBY" : {
+
+    },
+    "START" : {
+
+    },
+    "START\nLIGHT" : {
+
+    },
+    "START %@" : {
+
+    },
+    "START LIGHT" : {
+
+    },
+    "START RAMADAN MODE" : {
+
+    },
+    "START WINDOW" : {
+
+    },
+    "STARTS" : {
+
+    },
+    "STOP AND GET HELP" : {
+
+    },
+    "SUGGESTED" : {
+
+    },
+    "SUHOOR LEFT" : {
+
+    },
+    "SUNSET" : {
+
+    },
+    "Safety notes" : {
+
+    },
+    "Salt & water" : {
+
+    },
+    "Salt & water at 18, 24, 36 and 48h" : {
+
+    },
+    "Salt and water" : {
+
+    },
+    "Save or share" : {
+
+    },
+    "Say \"I'm done eating\" when you stop." : {
+
+    },
+    "Says the estimated stage." : {
+
+    },
+    "Search cities" : {
+
+    },
+    "See how you feel before a heavy one." : {
+
+    },
+    "See the estimated metabolic window from the time since your last meal." : {
+
+    },
+    "Set it automatically" : {
+
+    },
+    "Set times" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Several low-calorie, low-protein days. Get medical guidance." : {
+
+    },
+    "Shifting toward stored fuel" : {
+
+    },
+    "Show details" : {
+
+    },
+    "Shown" : {
+
+    },
+    "Silent, at %lld, %lld and %lld hours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Silent, at %1$lld, %2$lld and %3$lld hours"
+          }
+        }
+      }
+    },
+    "Silent." : {
+
+    },
+    "Silkscreen, Instrument Sans, Sofia Sans" : {
+
+    },
+    "Since %@" : {
+
+    },
+    "Since last meal" : {
+
+    },
+    "Sip first" : {
+
+    },
+    "Sip water first, then eat something small." : {
+
+    },
+    "Sip water through the evening." : {
+
+    },
+    "Siri and Action button" : {
+
+    },
+    "Siri controls come with the lifetime unlock." : {
+
+    },
+    "Siri, Control Center, Action button" : {
+
+    },
+    "Skip extra salt if" : {
+
+    },
+    "Skip extra salt with blood pressure, kidney or heart problems." : {
+
+    },
+    "Skip extra salt with blood pressure, kidney or heart problems. Paused during dry fasts." : {
+
+    },
+    "Some food fasts" : {
+
+    },
+    "Something small first" : {
+
+    },
+    "Soup" : {
+
+    },
+    "Source: %@" : {
+
+    },
+    "Stages do not change by themselves" : {
+
+    },
+    "Start Fast" : {
+
+    },
+    "Start a fast to see real times. This preview uses the current time." : {
+
+    },
+    "Start fast, stopped eating ${stopped}" : {
+
+    },
+    "Start gently" : {
+
+    },
+    "Start light" : {
+
+    },
+    "Start light when you break it" : {
+
+    },
+    "Start light — broth or eggs before a heavy meal." : {
+
+    },
+    "Start light: broth or eggs before a heavy meal." : {
+
+    },
+    "Start or end a fast. A fast of 24 hours or more is only ended in the app." : {
+
+    },
+    "Start reminder" : {
+
+    },
+    "Start the fasting timer: I'm done eating." : {
+
+    },
+    "Start with something small, then your meal." : {
+
+    },
+    "Starts %@" : {
+
+    },
+    "Starts %@ at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Starts %1$@ at %2$@."
+          }
+        }
+      }
+    },
+    "Starts at %@." : {
+
+    },
+    "Starts the timer" : {
+
+    },
+    "Starts the timer." : {
+
+    },
+    "Stays on your phone" : {
+
+    },
+    "Stop and get help if" : {
+
+    },
+    "Stop and get help if faint, confused, chest pain or severe weakness." : {
+
+    },
+    "Stop and get medical help if you faint, feel confused, have chest pain or a racing heart, or feel very weak." : {
+
+    },
+    "Stop at sunset, eat again at breakfast." : {
+
+    },
+    "Stop now" : {
+
+    },
+    "Stop the fasting timer: I ate." : {
+
+    },
+    "Stopped earlier?" : {
+
+    },
+    "Stopped eating" : {
+
+    },
+    "Stops the timer" : {
+
+    },
+    "Stops the timer." : {
+
+    },
+    "Suhoor ends at dawn. Iftar is at sunset." : {
+
+    },
+    "Suhoor ends in %@" : {
+
+    },
+    "Suhoor ends soon" : {
+
+    },
+    "Suhoor ends, fast begins" : {
+
+    },
+    "Suhoor reminder" : {
+
+    },
+    "Sun times could not be worked out here. Try a nearby city." : {
+
+    },
+    "Sun times need a place. Add one below, or choose set times." : {
+
+    },
+    "Sunrise" : {
+
+    },
+    "Sunset" : {
+
+    },
+    "Sunset %@" : {
+
+    },
+    "Sunset to breakfast" : {
+
+    },
+    "Sunset was %@" : {
+
+    },
+    "Switch from the Home Screen. A long fast is only ended in the app." : {
+
+    },
+    "System" : {
+
+    },
+    "TAP" : {
+
+    },
+    "THE ELEVENTH DAY" : {
+
+    },
+    "THE FAST HAS ENDED" : {
+
+    },
+    "TIME TO STOP" : {
+
+    },
+    "TIMER" : {
+
+    },
+    "TIMER OFF" : {
+
+    },
+    "TO IFTAR" : {
+
+    },
+    "TO IFTAR · %@" : {
+
+    },
+    "TO NIGHTFALL" : {
+
+    },
+    "TO NIGHTFALL · %@" : {
+
+    },
+    "TO THE FAST" : {
+
+    },
+    "TODAY'S FAST" : {
+
+    },
+    "TRY AGAIN" : {
+
+    },
+    "TURN OFF" : {
+
+    },
+    "TURN OFF RAMADAN MODE" : {
+
+    },
+    "TURN OFF WINDOW" : {
+
+    },
+    "TURN ON REMINDERS" : {
+
+    },
+    "TWO KEYS. THAT IS IT." : {
+
+    },
+    "Take extra care with diabetes. Ask a doctor before trying it." : {
+
+    },
+    "Take regular medicines, especially for blood sugar, blood pressure or heart, water pills, SGLT2 medicines, or any taken with food" : {
+
+    },
+    "Talk to a doctor before any fast longer than a day." : {
+
+    },
+    "Talk to a doctor first if you:" : {
+
+    },
+    "Talk to your doctor first" : {
+
+    },
+    "Tap Customize, then add an EmberState widget." : {
+
+    },
+    "Tap Edit, then Add Widget." : {
+
+    },
+    "Tap I ATE to end the fast." : {
+
+    },
+    "Tap I ATE when you break your fast." : {
+
+    },
+    "Tap I ATE, then hold to end the fast." : {
+
+    },
+    "Tap Not eating to start" : {
+
+    },
+    "Tap after your last bite. The timer starts." : {
+
+    },
+    "Tap to open. The timer stays free." : {
+
+    },
+    "Tap to unlock" : {
+
+    },
+    "Tap when you eat again. The timer stops." : {
+
+    },
+    "Target progress" : {
+
+    },
+    "That's okay. Health comes first." : {
+
+    },
+    "That's okay. Ramadan mode carries on tomorrow." : {
+
+    },
+    "That's okay. Your health comes first." : {
+
+    },
+    "That's okay. Your window carries on next time." : {
+
+    },
+    "The fast begins soon" : {
+
+    },
+    "The fast has ended. Tap I ATE when you eat. Confirm times with your rabbi or community." : {
+
+    },
+    "The purchase could not be verified." : {
+
+    },
+    "The signs that mean end your fast" : {
+
+    },
+    "The spark stays the same. No countdown." : {
+
+    },
+    "The store is not available right now." : {
+
+    },
+    "The sun has set. You can eat now." : {
+
+    },
+    "The sun has set. You can eat now. Tap I ATE when you break your fast. Confirm times with your mosque." : {
+
+    },
+    "The trail starts when you stop eating." : {
+
+    },
+    "The wallpaper could not be drawn." : {
+
+    },
+    "Then a normal meal" : {
+
+    },
+    "Then something small" : {
+
+    },
+    "There is little research behind it. If you feel unwell, eat a normal meal." : {
+
+    },
+    "This app does not recommend fasting this long. End your fast unless a doctor is supervising it. Ketones are usually higher and the body starts to spare protein, but fluid and mineral problems can become serious, and eating again can need medical care. Get emergency help for fainting, confusion, a racing or irregular heartbeat, or severe weakness." : {
+
+    },
+    "This fast is over 24 hours. Open the app and hold to end it." : {
+
+    },
+    "This is a very long fast. Consider eating now, and call a doctor if you feel unwell." : {
+
+    },
+    "This shortens a fast of 24 hours or more. Press and hold to change it." : {
+
+    },
+    "This style includes food, so the phase times do not apply." : {
+
+    },
+    "Three lighter or fasting days each week." : {
+
+    },
+    "Time Until Fast Ends" : {
+
+    },
+    "Time left" : {
+
+    },
+    "Time to check in" : {
+
+    },
+    "Time to stop" : {
+
+    },
+    "Timeline wallpaper" : {
+
+    },
+    "Timer is paused" : {
+
+    },
+    "Timer restored." : {
+
+    },
+    "Timer started. Not eating." : {
+
+    },
+    "Timer stopped. I ate." : {
+
+    },
+    "Timer stopped. Take it slowly." : {
+
+    },
+    "Times" : {
+
+    },
+    "Times are calculated estimates. Confirm with your mosque, rabbi or community." : {
+
+    },
+    "Times are estimates. Confirm locally.\nNot medical advice." : {
+
+    },
+    "Times are estimates. Your mosque, rabbi or community has the final say." : {
+
+    },
+    "Times are worked out on your phone" : {
+
+    },
+    "Times are worked out on your phone, even offline." : {
+
+    },
+    "Times vary. Confirm with your mosque, rabbi or community." : {
+
+    },
+    "Tips come back after your fast ends. If you feel faint or confused, stop and get help." : {
+
+    },
+    "Tisha B'Av" : {
+
+    },
+    "Today" : {
+
+    },
+    "Today: %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Today: %1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "Touch and hold the Home Screen" : {
+
+    },
+    "Touch and hold the Lock Screen" : {
+
+    },
+    "Turn off fast days" : {
+
+    },
+    "Turn them on for EmberState in iOS Settings. Widgets still work." : {
+
+    },
+    "Turn them on in iOS Settings to get phase alerts and pings. The timer works without them." : {
+
+    },
+    "Turns off drink and salt reminders" : {
+
+    },
+    "Twelve hours off food, mostly overnight." : {
+
+    },
+    "Twice a lunar month, often no grains" : {
+
+    },
+    "Two lighter or fasting days each week." : {
+
+    },
+    "UNDO" : {
+
+    },
+    "UNLOCK" : {
+
+    },
+    "UNLOCK · %@" : {
+
+    },
+    "UNLOCKED" : {
+
+    },
+    "UNLOCKED. THANK YOU." : {
+
+    },
+    "UNTIL %@" : {
+
+    },
+    "UNTIL IFTAR" : {
+
+    },
+    "UNTIL NIGHTFALL" : {
+
+    },
+    "UNTIL YOUR WINDOW ENDS" : {
+
+    },
+    "URGENT" : {
+
+    },
+    "USE %lld HOURS" : {
+
+    },
+    "USE MY LOCATION" : {
+
+    },
+    "Undo" : {
+
+    },
+    "University of Islamic Sciences" : {
+
+    },
+    "Unlock" : {
+
+    },
+    "Unlock Lifetime in the app to use this." : {
+
+    },
+    "Unlock in EmberState" : {
+
+    },
+    "Unlocked" : {
+
+    },
+    "Unlocked. Thank you!" : {
+
+    },
+    "Up to 8 hours at a time" : {
+
+    },
+    "Use “I stopped eating earlier” and set the time." : {
+
+    },
+    "Used in Saudi Arabia" : {
+
+    },
+    "Version %@" : {
+
+    },
+    "Very long fasts" : {
+
+    },
+    "Very low calorie, mostly fat. Get medical guidance." : {
+
+    },
+    "Very low calorie, mostly protein. Get medical guidance." : {
+
+    },
+    "Very low-energy days built on lean protein, such as fish, poultry or egg whites." : {
+
+    },
+    "WEEKLY" : {
+
+    },
+    "WELCOME BACK." : {
+
+    },
+    "WHAT" : {
+
+    },
+    "WHAT IS LIKELY HAPPENING" : {
+
+    },
+    "WHAT THE GLOW MEANS" : {
+
+    },
+    "WHEN · PINGS ARE OFF" : {
+
+    },
+    "WHEN · PINGS AT THESE HOURS" : {
+
+    },
+    "WHICH FAST?" : {
+
+    },
+    "WINDOW ENDED" : {
+
+    },
+    "WINDOW ENDS IN" : {
+
+    },
+    "WINDOW IN" : {
+
+    },
+    "WITH SOME FOOD · INFO ONLY, NO TIMER" : {
+
+    },
+    "WORKED OUT ON YOUR PHONE" : {
+
+    },
+    "Waiting for approval" : {
+
+    },
+    "Wallpaper preview" : {
+
+    },
+    "Warm broth in place of meals. It gives some protein and salt." : {
+
+    },
+    "Watch the salt with blood pressure, kidney or heart problems." : {
+
+    },
+    "Water" : {
+
+    },
+    "Water, and a pinch of salt if you feel flat. For anything more, ask a doctor or pharmacist." : {
+
+    },
+    "Weekly" : {
+
+    },
+    "What is ketosis?" : {
+
+    },
+    "What mode am I in" : {
+
+    },
+    "What's happening" : {
+
+    },
+    "What's happening, hour by hour" : {
+
+    },
+    "What, when, who should skip" : {
+
+    },
+    "When did you stop eating?" : {
+
+    },
+    "When the phase changes" : {
+
+    },
+    "When the window ends" : {
+
+    },
+    "When to ask a doctor or stop" : {
+
+    },
+    "When to stop" : {
+
+    },
+    "When to stop ›" : {
+
+    },
+    "When you stopped eating" : {
+
+    },
+    "Where are you?" : {
+
+    },
+    "Widely used worldwide" : {
+
+    },
+    "Widgets" : {
+
+    },
+    "Widgets and StandBy" : {
+
+    },
+    "Widgets come with the lifetime unlock." : {
+
+    },
+    "Window ended · you can eat" : {
+
+    },
+    "Window ends" : {
+
+    },
+    "Window ends in %@" : {
+
+    },
+    "Window starts" : {
+
+    },
+    "Window starts in %@" : {
+
+    },
+    "With fruit or dairy through the day, no timer is needed." : {
+
+    },
+    "With some food" : {
+
+    },
+    "Works offline after that" : {
+
+    },
+    "YOU ARE HERE" : {
+
+    },
+    "YOU ATE" : {
+
+    },
+    "YOUR FAST" : {
+
+    },
+    "YOUR LAST MEAL" : {
+
+    },
+    "YOUR OWN" : {
+
+    },
+    "YOUR PINGS" : {
+
+    },
+    "YOUR TIMELINE" : {
+
+    },
+    "YOUR WINDOW HAS ENDED" : {
+
+    },
+    "Yesterday" : {
+
+    },
+    "Yom Kippur" : {
+
+    },
+    "Yom Kippur, Tisha B'Av and more" : {
+
+    },
+    "Yom Kippur, Tisha B'Av and more. Times are estimates." : {
+
+    },
+    "You are %lld hours into a fast. Move its start?" : {
+
+    },
+    "You are following Yom Kippur." : {
+
+    },
+    "You are following all fast days." : {
+
+    },
+    "You can eat now. Dawn %@" : {
+
+    },
+    "You can eat now. Next fast %@" : {
+
+    },
+    "You can eat now. Next window %@" : {
+
+    },
+    "You can eat now. Tap I ATE when you do." : {
+
+    },
+    "You can end this fast now. Your health comes first." : {
+
+    },
+    "You can turn it on any time in Settings. We never ask again on our own." : {
+
+    },
+    "You ended today's fast." : {
+
+    },
+    "You feel faint or confused, have chest pain or a racing heart, or feel very weak." : {
+
+    },
+    "You have blood pressure, kidney or heart problems." : {
+
+    },
+    "You marked that you ate. Iftar is at %@." : {
+
+    },
+    "You marked that you ate. Nightfall is at %@." : {
+
+    },
+    "You marked that you ate. Your window ends at %@." : {
+
+    },
+    "You may be exempt" : {
+
+    },
+    "You still eat each day, so there is no fasting timer." : {
+
+    },
+    "You're not fasting right now." : {
+
+    },
+    "You're not fasting right now. The next fast begins %@." : {
+
+    },
+    "Your %@ window is complete. Eat when you're ready." : {
+
+    },
+    "Your body is usually digesting and absorbing food. Blood sugar and insulin rise, then come back down, and some of that fuel is stored for later." : {
+
+    },
+    "Your body is usually relying more on fat as the liver's sugar store runs down. The change is gradual, and using fat for fuel does not by itself mean you are losing body fat. At any hour, if you feel faint, confused or very unwell, end your fast and get medical help." : {
+
+    },
+    "Your church may have its own guidance on what to eat." : {
+
+    },
+    "Your estimated phase at a glance." : {
+
+    },
+    "Your fast has ended." : {
+
+    },
+    "Your fast window has ended. You can eat now." : {
+
+    },
+    "Your fasting window is still open." : {
+
+    },
+    "Your liver is usually making more ketones. Some people reach light ketosis around now, others earlier or later, and a timer cannot tell whether you have. You do not need to reach it. For fainting, confusion, or a racing or irregular heartbeat, stop fasting and get emergency help." : {
+
+    },
+    "Your location" : {
+
+    },
+    "Your location could not be read. Try again, or pick a city." : {
+
+    },
+    "Your mosque, rabbi or community has the final say." : {
+
+    },
+    "Your own" : {
+
+    },
+    "Your purchase needs an OK first. It unlocks by itself once approved." : {
+
+    },
+    "Your way" : {
+
+    },
+    "Your window" : {
+
+    },
+    "Your window has ended" : {
+
+    },
+    "Your window has ended." : {
+
+    },
+    "Your window is complete" : {
+
+    },
+    "Your window starts soon" : {
+
+    },
+    "ago, at %@" : {
+
+    },
+    "an hour ago" : {
+
+    },
+    "days to go" : {
+
+    },
+    "days until Ramadan fasting" : {
+
+    },
+    "days until your window" : {
+
+    },
+    "half an hour ago" : {
+
+    },
+    "if ate or drank" : {
+
+    },
+    "in an extended fast" : {
+
+    },
+    "into your fast" : {
+
+    },
+    "just now" : {
+
+    },
+    "ketones usually rising" : {
+
+    },
+    "let go here" : {
+
+    },
+    "open" : {
+
+    },
+    "or slide back" : {
+
+    },
+    "release to choose" : {
+
+    },
+    "settling down" : {
+
+    },
+    "shifting toward fat burn" : {
+
+    },
+    "since %@" : {
+
+    },
+    "since your last meal" : {
+
+    },
+    "still digesting" : {
+
+    },
+    "tap if ate or drank" : {
+
+    },
+    "tap to start timer" : {
+
+    },
+    "tap to stop timer" : {
+
+    },
+    "tap: asks first" : {
+
+    },
+    "tap: starts" : {
+
+    },
+    "tap: stops" : {
+
+    },
+    "three hours ago" : {
+
+    },
+    "timer is off" : {
+
+    },
+    "two hours ago" : {
+
+    },
+    "until dawn" : {
+
+    },
+    "until iftar" : {
+
+    },
+    "until nightfall" : {
+
+    },
+    "until suhoor ends" : {
+
+    },
+    "until sunset" : {
+
+    },
+    "until your window ends" : {
+
+    },
+    "until your window starts" : {
+
+    },
+    "without water" : {
+
+    },
+    "you are here" : {
+
+    },
+    "you feel faint or confused, have chest pain or a racing heart, or severe weakness." : {
+
+    },
+    "– 15m" : {
+
+    },
+    "− 1 HOUR" : {
+
+    }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
