@@ -1,10 +1,19 @@
 name: CI
 on: [push]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
       - name: Logic tests
         run: swift test
       - name: Build app and widgets
@@ -12,4 +21,5 @@ jobs:
           set -o pipefail
           xcodebuild -project EmberState.xcodeproj -scheme EmberState \
             -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning:|BUILD" || { tail -50 build.log; exit 1; }
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log || { grep -B2 -A4 "error:" build.log | head -150; tail -40 build.log; exit 1; }
