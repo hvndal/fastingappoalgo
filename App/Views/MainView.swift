@@ -38,8 +38,17 @@ struct MainView: View {
             } message: {
                 Text(earlyEndMessage)
             }
-            .fullScreenCover(isPresented: Binding(get: { !model.safetyAcknowledged }, set: { _ in })) {
-                SafetyView(isOnboarding: true)
+            // An overlay, not a cover: a cover slides up after home has already been drawn, which
+            // shows home first and hides most of the first-run boot.
+            .overlay {
+                Group {
+                    if !model.safetyAcknowledged {
+                        SafetyView(isOnboarding: true)
+                            .accessibilityAddTraits(.isModal)
+                            .transition(.opacity)
+                    }
+                }
+                .animation(.easeOut(duration: EmberMotion.fade), value: model.safetyAcknowledged)
             }
             // "I ATE" on a widget or the Live Activity, where ending needs a confirmation.
             .onOpenURL { url in
