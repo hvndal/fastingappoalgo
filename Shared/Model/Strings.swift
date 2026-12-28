@@ -16,7 +16,7 @@ extension FastingPhase {
         case .fed: return String(localized: "Digesting & refueled")
         case .settling: return String(localized: "Insulin & glucose calming")
         case .fatBurn: return String(localized: "Shifting toward stored fuel")
-        case .ketosis: return String(localized: "Entering ketosis — if fasted cleanly")
+        case .ketosis: return String(localized: "Ketones usually rising")
         case .deep: return String(localized: "Extended fast — keep electrolytes steady")
         }
     }
@@ -26,7 +26,7 @@ extension FastingPhase {
         case .fed: return String(localized: "still digesting")
         case .settling: return String(localized: "settling down")
         case .fatBurn: return String(localized: "shifting toward fat burn")
-        case .ketosis: return String(localized: "entering ketosis, if fasted cleanly")
+        case .ketosis: return String(localized: "ketones usually rising")
         case .deep: return String(localized: "in an extended fast")
         }
     }

@@ -16,7 +16,7 @@ public enum PhaseEngine {
         let offset = heavyCarbs ? heavyCarbOffsetHours : 0
         switch phase {
         case .fed: return 0
-        case .settling: return 4
+        case .settling: return 5
         case .fatBurn: return 12 + offset
         case .ketosis: return 18 + offset
         case .deep: return 24 + offset

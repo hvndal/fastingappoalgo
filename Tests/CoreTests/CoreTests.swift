@@ -4,7 +4,7 @@ import XCTest
 final class PhaseEngineTests: XCTestCase {
     func testBoundaries() {
         let cases: [(Double, FastingPhase)] = [
-            (0, .fed), (3.99, .fed), (4, .settling), (11.99, .settling), (12, .fatBurn),
+            (0, .fed), (4.99, .fed), (5, .settling), (11.99, .settling), (12, .fatBurn),
             (17.99, .fatBurn), (18, .ketosis), (23.99, .ketosis), (24, .deep), (100, .deep),
         ]
         for (hours, phase) in cases {
@@ -17,7 +17,7 @@ final class PhaseEngineTests: XCTestCase {
         XCTAssertEqual(PhaseEngine.phase(elapsedHours: 15, heavyCarbs: true), .fatBurn)
         XCTAssertEqual(PhaseEngine.phase(elapsedHours: 21, heavyCarbs: true), .ketosis)
         XCTAssertEqual(PhaseEngine.phase(elapsedHours: 27, heavyCarbs: true), .deep)
-        XCTAssertEqual(PhaseEngine.startHour(of: .settling, heavyCarbs: true), 4)
+        XCTAssertEqual(PhaseEngine.startHour(of: .settling, heavyCarbs: true), 5)
     }
 
     func testFutureStartCountsAsZero() {
