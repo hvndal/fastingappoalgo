@@ -44,11 +44,12 @@ struct SharedStore {
         get { defaults.string(forKey: Key.selectedMode) ?? Presets.openID }
         nonmutating set {
             guard newValue != selectedMode else { return }
-            keepOpenWindowFast()
-            defaults.set(newValue, forKey: Key.selectedMode)
-            if ReligiousMode(presetID: newValue) != nil {
-                religiousSince = .now
-                religiousEndedAt = nil
+            keepingOpenWindowFast {
+                defaults.set(newValue, forKey: Key.selectedMode)
+                if ReligiousMode(presetID: newValue) != nil {
+                    religiousSince = .now
+                    religiousEndedAt = nil
+                }
             }
         }
     }
@@ -59,8 +60,7 @@ struct SharedStore {
                 .flatMap { try? JSONDecoder().decode(ReligiousSettings.self, from: $0) } ?? ReligiousSettings()
         }
         nonmutating set {
-            keepOpenWindowFast()
-            defaults.set(try? JSONEncoder().encode(newValue), forKey: Key.religious)
+            keepingOpenWindowFast { defaults.set(try? JSONEncoder().encode(newValue), forKey: Key.religious) }
         }
     }
 
@@ -76,11 +76,14 @@ struct SharedStore {
         nonmutating set { defaults.set(newValue, forKey: Key.religiousEndedAt) }
     }
 
-    /// A change of style, city or window must never end a running fast, so the fast of an
-    /// open window carries on as an ordinary timer.
-    private func keepOpenWindowFast() {
-        guard let open = EmberSnapshot.current(store: self).religious?.open else { return }
-        startTime = min(startTime ?? open.start, open.start)
+    /// A change of style, city or window must never end a running fast: if it moves or removes
+    /// the open window, that fast carries on as an ordinary timer.
+    private func keepingOpenWindowFast(_ change: () -> Void) {
+        let before = EmberSnapshot.current(store: self).religious?.open
+        change()
+        guard let before, EmberSnapshot.current(store: self).religious?.open?.start != before.start
+        else { return }
+        startTime = min(startTime ?? before.start, before.start)
     }
 
     var lastMealHeavyCarbs: Bool {
