@@ -378,8 +378,8 @@ struct ReligiousChoices<Value: Hashable>: View {
 
 /// Small pixel marks in one colour.
 struct ReligiousGlyph: View {
-    static let back = ["..#", ".#.", "#..", ".#.", "..#"]
-    static let forward = ["#..", ".#.", "..#", ".#.", "#.."]
+    static let back = ["..##", ".##.", "##..", ".##.", "..##"]
+    static let forward = ["##..", ".##.", "..##", ".##.", "##.."]
     static let check = ["......#", ".....##", "#...##.", "##.##..", ".###...", "..#...."]
     static let search = [".###...", "#...#..", "#...#..", "#...#..", ".###...", "....#..", ".....#."]
 
