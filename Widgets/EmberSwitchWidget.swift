@@ -42,17 +42,22 @@ struct SwitchWidgetView: View {
         HStack(spacing: 12) {
             WidgetScreen(green: surface.green) {
                 VStack(spacing: 2) {
-                    SurfaceArt(rows: surface.art, greenScreen: surface.green).widgetAccentable()
+                    // Marked as out of date by the system while a tapped button reloads.
+                    SurfaceArt(rows: surface.art, greenScreen: surface.green)
+                        .widgetAccentable()
+                        .invalidatableContent()
                     surface.liveValue
                         .font(.emberDisplay(26, relativeTo: nil))
                         .monospacedDigit()
                         .multilineTextAlignment(.center)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
+                        .invalidatableContent()
                     Text(surface.eyebrow)
                         .font(.emberPixel(11, relativeTo: nil))
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
+                        .invalidatableContent()
                     if surface.confirm != nil {
                         Text("Confirm locally")
                             .font(.emberText(10, relativeTo: nil))

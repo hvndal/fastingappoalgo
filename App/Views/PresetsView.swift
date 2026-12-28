@@ -33,7 +33,7 @@ struct StylesList: View {
                         ScreenChevron()
                     }
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(EmberPressStyle())
             }
 
             ScreenEyebrow(String(localized: "YOUR OWN"))
@@ -49,7 +49,7 @@ struct StylesList: View {
                     ScreenChevron()
                 }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(EmberPressStyle())
             .accessibilityAddTraits(model.selectedMode == Presets.customID ? .isSelected : [])
 
             ScreenEyebrow(String(localized: "RELIGIOUS"))
@@ -103,7 +103,7 @@ struct StylesList: View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(EmberPressStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
@@ -117,7 +117,7 @@ struct StylesList: View {
                 ScreenChevron()
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(EmberPressStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

@@ -32,13 +32,11 @@ enum Appearance: String, CaseIterable, Identifiable {
     }
 }
 
-/// What sits over the whole app: the boot animation on a cold launch, and the break-fast screen
-/// after a fast of 36 hours or more is ended. Apply it once, to the root view.
+/// What sits over the whole app: the break-fast screen after a fast of 36 hours or more is ended.
+/// It also applies the chosen appearance. Apply it once, to the root view.
 struct EmberRootOverlays: ViewModifier {
     @EnvironmentObject private var model: EmberModel
     @AppStorage(Appearance.key) private var appearance = Appearance.system.rawValue
-    /// On a first run the onboarding plays the boot itself, because it covers this view.
-    @State private var booting = !BootGate.played && SharedStore.shared.safetyAcknowledged
 
     func body(content: Content) -> some View {
         content
@@ -46,14 +44,6 @@ struct EmberRootOverlays: ViewModifier {
                 if let hours = model.breakFastHours {
                     BreakFastView(elapsedHours: hours) { model.breakFastHours = nil }
                         .accessibilityAddTraits(.isModal)
-                }
-            }
-            .overlay {
-                if booting {
-                    BootView(sounds: model.settings.sounds) {
-                        withAnimation(.easeOut(duration: 0.2)) { booting = false }
-                    }
-                    .transition(.opacity)
                 }
             }
             .onChange(of: model.lastEnded) { _, ended in

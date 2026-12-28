@@ -72,12 +72,17 @@ final class WatchModel: ObservableObject {
         checkPrompts()
     }
 
+    private func play(_ haptic: WKHapticType) {
+        guard EmberMotion.hapticsEnabled else { return }
+        WKInterfaceDevice.current().play(haptic)
+    }
+
     // MARK: - The two places
 
     /// "Not eating".
     func tapNotEating() {
         guard !snapshot().isFasting else {
-            WKInterfaceDevice.current().play(.click)
+            play(.click)
             return
         }
         guard store.safetyAcknowledged else {
@@ -91,7 +96,7 @@ final class WatchModel: ObservableObject {
     func tapAte() {
         let snapshot = snapshot()
         guard snapshot.isFasting else {
-            WKInterfaceDevice.current().play(.click)
+            play(.click)
             return
         }
         if snapshot.requiresEndConfirmation {
@@ -118,7 +123,7 @@ final class WatchModel: ObservableObject {
     private func start() {
         Task {
             await FastController.start()
-            WKInterfaceDevice.current().play(.start)
+            play(.start)
             screen = .started
             revision += 1
         }
@@ -129,7 +134,7 @@ final class WatchModel: ObservableObject {
         Task {
             switch await FastController.end() {
             case .ended(let ended):
-                WKInterfaceDevice.current().play(.stop)
+                play(.stop)
                 showAfterEnding(ended)
             case .needsConfirmation:
                 screen = .confirmEnd

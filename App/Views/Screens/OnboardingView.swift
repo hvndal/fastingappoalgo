@@ -4,6 +4,7 @@ import SwiftUI
 /// optional reminders primer. Finishing it calls `acknowledgeSafety()`.
 struct OnboardingView: View {
     @EnvironmentObject private var model: EmberModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var page = Page.welcome
     @State private var hasRead = false
     @State private var booting = !BootGate.played
@@ -17,6 +18,9 @@ struct OnboardingView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(spacing: 16) { pageContent }
+                        // A new page fades in. The safety notes are there at once.
+                        .screenFadeIn(page != .safety)
+                        .id(page)
                         .id("top")
                         .frame(maxWidth: 560)
                         .frame(maxWidth: .infinity)
@@ -203,6 +207,8 @@ struct OnboardingView: View {
                         Image(systemName: hasRead ? "checkmark.square.fill" : "square")
                             .font(.system(size: 26))
                             .foregroundStyle(hasRead ? Theme.ember : Theme.muted)
+                            .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
+                            .animation(reduceMotion ? nil : .default, value: hasRead)
                         Text("I have read this").font(.emberText(16, weight: .semibold))
                     }
                     .frame(minHeight: 44)
@@ -246,6 +252,7 @@ struct OnboardingView: View {
                     .frame(width: index == page.rawValue ? 20 : 8, height: 8)
             }
         }
+        .animation(reduceMotion ? nil : EmberMotion.entering, value: page)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Page \(page.rawValue + 1) of 4"))
     }

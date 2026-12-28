@@ -24,6 +24,10 @@ enum Demo {
     /// A screen to open over home.
     static var screen: String? { UserDefaults.standard.string(forKey: "EmberDemoScreen") }
 
+    /// Plays motion without taps, for recordings: `boot` keeps the first-run boot, `home` starts,
+    /// advances and stops the timer by itself.
+    static var motion: String? { UserDefaults.standard.string(forKey: "EmberDemoMotion") }
+
     /// Fixes the sky, so screenshots do not depend on the time of day.
     static var sky: SkyPhase? {
         UserDefaults.standard.string(forKey: "EmberDemoSky").flatMap(SkyPhase.init(rawValue:))

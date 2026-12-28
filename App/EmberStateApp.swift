@@ -12,7 +12,7 @@ struct EmberStateApp: App {
     /// Before the model reads the store.
     init() {
         Demo.apply()
-        if Demo.state != nil || Demo.screen != nil { BootGate.played = true }
+        if (Demo.state != nil || Demo.screen != nil) && Demo.motion != "boot" { BootGate.played = true }
     }
     #endif
 

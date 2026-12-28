@@ -6,7 +6,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Select the newest Xcode
@@ -31,7 +31,7 @@ jobs:
           cp Shared/Localizable.xcstrings build/shots/
           find build/dd/Build/Intermediates.noindex -name '*.stringsdata' -print0 \
             | xargs -0 xcrun xcstringstool sync build/shots/Localizable.xcstrings --stringsdata
-      - name: Screenshots on the simulators
+      - name: Screenshots and recordings on the simulators
         run: ci/screenshots.sh build/dd build/shots
       - name: Upload screenshots
         if: always()

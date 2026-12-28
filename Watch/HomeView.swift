@@ -43,6 +43,11 @@ private struct SceneView: View {
 
     private var scale: CGFloat { max(0.5, min(size.width / 208, size.height / 248)) }
 
+    /// Dry fasts, long fasts and warnings: nothing flickers or dithers.
+    private var calm: Bool {
+        snapshot.isDry || snapshot.requiresEndConfirmation || snapshot.warning != nil
+    }
+
     var body: some View {
         let s = scale
         let place = snapshot.religiousSettings.place
@@ -124,7 +129,7 @@ private struct SceneView: View {
             hint: asks ? String(localized: "Asks you to confirm") : String(localized: "Stops the timer"),
             action: { model.tapAte() }
         ) {
-            PixelSpriteView(kind: .soupPot, animated: true, greenScreen: green)
+            PixelSpriteView(kind: .soupPot, animated: !calm, greenScreen: green)
         }
         .placed(x: 4, y: 86, width: 98, height: 112, scale: s)
 
@@ -137,6 +142,8 @@ private struct SceneView: View {
             action: { model.tapNotEating() }
         ) {
             station(green: green)
+                // Only starting and stopping dither; a new stage does not.
+                .emberChangeover(snapshot.isFasting, cell: 2 * s, animated: !calm)
         }
         .placed(x: 106, y: 86, width: 98, height: 112, scale: s)
     }
@@ -144,11 +151,11 @@ private struct SceneView: View {
     @ViewBuilder
     private func station(green: Bool) -> some View {
         if snapshot.showsCandles {
-            FramesView(frames: SpriteData.twoCandles, greenScreen: green)
+            FramesView(frames: SpriteData.twoCandles, animated: !calm, greenScreen: green)
         } else {
             let kind = snapshot.stationKind
             // The ketosis spark is held still.
-            PixelSpriteView(kind: kind, animated: kind != .ketosis, greenScreen: green,
+            PixelSpriteView(kind: kind, animated: !calm && kind != .ketosis, greenScreen: green,
                             morph: snapshot.isFasting ? snapshot.stationMorph : 0)
         }
     }
@@ -297,23 +304,31 @@ private struct EmberMarker: View {
     private var target: CGFloat { snapshot.isFasting ? 143 : 41 }
 
     var body: some View {
-        PixelGrid(rows: SpriteData.buddy[snapshot.emberFace], greenScreen: snapshot.settings.greenScreen)
-            .placed(x: x ?? target, y: 139, width: 24, height: 24, scale: scale)
-            .allowsHitTesting(false)
-            .onAppear { x = target }
-            .onChange(of: target) { old, new in move(from: old, to: new) }
+        let position = x ?? target
+        ZStack(alignment: .topLeading) {
+            PixelGrid(rows: SpriteData.buddy[snapshot.emberFace], greenScreen: snapshot.settings.greenScreen)
+                .placed(x: position, y: 139, width: 24, height: 24, scale: scale)
+                // With Reduce Motion each place is a new view, so Ember fades instead of sliding.
+                .id(reduceMotion ? position : 0)
+                .transition(.opacity)
+        }
+        .allowsHitTesting(false)
+        .onAppear { x = target }
+        .onChange(of: target) { old, new in move(from: old, to: new) }
     }
 
     private func move(from: CGFloat, to: CGFloat) {
         walk?.cancel()
         guard !reduceMotion else {
-            withAnimation(.easeInOut(duration: 0.15)) { x = to }
+            withAnimation(EmberMotion.fading) { x = to }
             return
         }
+        // From wherever Ember is, so a change mid-walk turns round without a jump.
+        let start = x ?? from
         walk = Task { @MainActor in
-            for step in 1...6 {
-                x = from + (to - from) * CGFloat(step) / 6
-                try? await Task.sleep(for: .milliseconds(58))
+            for step in 1...EmberMotion.walkSteps {
+                x = start + (to - start) * CGFloat(step) / CGFloat(EmberMotion.walkSteps)
+                try? await Task.sleep(for: EmberMotion.walkStep)
                 if Task.isCancelled { return }
             }
         }
@@ -343,12 +358,14 @@ private struct StarsView: View {
 /// Two-frame art that has no SpriteKind of its own.
 struct FramesView: View {
     let frames: [[String]]
+    var animated = true
     var greenScreen = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isLuminanceReduced) private var dimmed
 
     var body: some View {
-        if reduceMotion || frames.count < 2 {
+        if !animated || dimmed || reduceMotion || frames.count < 2 {
             PixelGrid(rows: frames[0], greenScreen: greenScreen)
         } else {
             TimelineView(.periodic(from: .now, by: 0.45)) { timeline in

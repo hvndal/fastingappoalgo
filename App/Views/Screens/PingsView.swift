@@ -42,6 +42,7 @@ struct PingsView: View {
                     Text("Turn them on in iOS Settings to get phase alerts and pings. The timer works without them.")
                         .font(.emberText(16))
                 }
+                .screenFadeIn()
                 Button("OPEN SETTINGS") {
                     if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
                 }
@@ -112,6 +113,7 @@ struct PingsView: View {
 /// The user's own salt-and-water hours, from the list the reminder plan accepts.
 struct CustomPingsView: View {
     @EnvironmentObject private var model: EmberModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var hours: [Int] { Set(model.settings.electrolyteHours).sorted() }
 
@@ -132,6 +134,7 @@ struct CustomPingsView: View {
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 24)
+                        .screenFadeIn()
                     } else {
                         ScreenEyebrow(String(localized: "YOUR PINGS"))
                         ForEach(hours, id: \.self) { hour in
@@ -154,6 +157,8 @@ struct CustomPingsView: View {
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
+            // The list closes the gap. With Reduce Motion rows change in place.
+            .animation(reduceMotion ? nil : EmberMotion.entering, value: hours)
         }
         .foregroundStyle(Theme.ink)
         .background(Theme.paper.ignoresSafeArea())

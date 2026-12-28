@@ -59,8 +59,10 @@ struct HomeView: View {
         }
         .onChange(of: needsLightStatusBar, initial: true) { _, new in darkSky = new }
         .onChange(of: state.snapshot.phase) { old, new in
-            guard state.snapshot.settings.sounds, !state.isDry, let old, let new, new > old else { return }
-            Chiptune.play([659, 880, 1047])
+            // One quiet note, and none from 24 hours or in DEEP: nothing cheers a long fast on.
+            guard state.snapshot.settings.sounds, !state.isDry, !state.isLong,
+                  let old, let new, new > old, new != .deep else { return }
+            Chiptune.play([659])
         }
     }
 
@@ -231,6 +233,7 @@ struct HomeView: View {
                 .frame(minHeight: 12, alignment: .top)
                 .padding(.leading, 2)
                 .accessibilityHidden(true)
+                .homeReadoutFade(state.isFasting)
             Text(state.numeral)
                 .font(.emberDisplay(layout.numeralSize, relativeTo: nil))
                 .lineLimit(1)
@@ -238,6 +241,7 @@ struct HomeView: View {
                 .frame(height: layout.numeralSize)
                 .accessibilityLabel(Text(state.spokenNumeral))
                 .accessibilitySortPriority(3)
+                .homeReadoutFade(state.isFasting)
 
             if layout.isShort && (undoVisible(state) || !state.isFasting) {
                 // No room under the switch: the link takes the place of this line.
@@ -274,6 +278,7 @@ struct HomeView: View {
                 .font(.emberText(16, weight: .semibold))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilitySortPriority(2)
+                .homeReadoutFade(state.isFasting)
             if state.canEdit {
                 Button { open(.backdate) } label: { rowLink(String(localized: "Edit")) }
                     .buttonStyle(.plain)

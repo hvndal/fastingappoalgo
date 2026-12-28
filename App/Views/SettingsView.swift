@@ -180,21 +180,21 @@ private struct SettingsScreen: View {
         NavigationLink(destination: destination) {
             ScreenRow(title, detail: detail) { ScreenChevron() }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(EmberPressStyle())
     }
 
     private func button(_ title: String, detail: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             ScreenRow(title, detail: detail) { ScreenChevron() }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(EmberPressStyle())
     }
 
     private func locked(_ title: String, detail: String) -> some View {
         NavigationLink { UnlockView() } label: {
             ScreenRow(title, detail: detail) { ScreenLockBadge() }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(EmberPressStyle())
     }
 
     @ViewBuilder

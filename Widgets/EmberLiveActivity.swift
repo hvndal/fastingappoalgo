@@ -18,9 +18,11 @@ struct EmberLiveActivity: Widget {
                         ActivityArt(context: context).frame(width: 44, height: 44)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(context.eyebrow).font(.emberPixel(11, bold: true, relativeTo: .caption2))
+                                .surfaceTextUpdate(atOnce: context.isWarning)
                             Text(context.line)
                                 .font(.emberText(12, relativeTo: .caption))
                                 .lineLimit(2)
+                                .surfaceTextUpdate(atOnce: context.isWarning)
                         }
                     }
                     .dynamicIsland(verticalPlacement: .belowIfTooWide)
@@ -116,6 +118,9 @@ private extension ActivityViewContext where Attributes == EmberActivityAttribute
         isStale ? .muted : state.tint ?? (state.isDry == true ? .dry : .stage(state.phaseRaw))
     }
 
+    /// A warning changes at once, never with a fade.
+    var isWarning: Bool { tint == .danger }
+
     var art: [String] {
         state.art ?? (state.isDry == true ? SpriteData.crescentLantern[0] : SpriteKind(state.phase).frames[0])
     }
@@ -130,6 +135,7 @@ private struct ActivityArt: View {
         // A stale activity shows only the outline, so it never looks current.
         PixelGrid(rows: context.art, greenScreen: context.attributes.greenScreen,
                   outline: context.isStale || dimmed)
+            .surfaceArtUpdate(context.art, atOnce: context.isWarning)
     }
 }
 
@@ -253,6 +259,7 @@ private struct ActivityCard: View {
                             .font(.emberPixel(11, bold: true, relativeTo: nil))
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
+                            .surfaceTextUpdate(atOnce: context.isWarning)
                     }
                     ActivityClock(context: context)
                         .font(.emberDisplay(34, relativeTo: nil))
@@ -261,6 +268,7 @@ private struct ActivityCard: View {
                         .font(.emberText(12, relativeTo: nil))
                         .lineLimit(2)
                         .minimumScaleFactor(0.8)
+                        .surfaceTextUpdate(atOnce: context.isWarning)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 ActivityEndButton(context: context)
@@ -304,6 +312,7 @@ private struct SmartStackCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(context.eyebrow)
                     .font(.emberPixel(11, bold: true, relativeTo: nil))
+                    .surfaceTextUpdate(atOnce: context.isWarning)
                 ActivityClock(context: context)
                     .font(.emberDisplay(26, relativeTo: nil))
                 Text(context.state.confirm == nil || context.isStale

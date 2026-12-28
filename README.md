@@ -44,11 +44,12 @@ It is stored on the device only.
 Debug builds take launch arguments, used for screenshots:
 `-EmberDemo eating|2h|9h|15h|21h|30h|dry|ramadan|jewish|onboarding` (replaces stored data),
 `-EmberDemoScreen settings|styles|religious|rightnow|whentostop|backdate|safety|wallpaper|unwell|breakfast|hold`
-and `-EmberDemoSky dawn|day|sunset|night`.
+`-EmberDemoSky dawn|day|sunset|night`, and `-EmberDemoMotion boot|home` to play motion without
+taps (first-run boot, or start, stage change and stop on home).
 
 ## CI
 Each push runs `swift test`, builds the app, widgets and watch app, and takes screenshots on an iPhone,
-an iPad and a watch simulator. The screenshots, and the string catalog as Xcode extracts it, are in the
+an iPad and a watch simulator, plus short iPhone recordings of the motion. The screenshots, recordings and the string catalog as Xcode extracts it, are in the
 run's `screenshots` artifact.
 
 ## Info.plist and entitlements checklist

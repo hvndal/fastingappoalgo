@@ -132,6 +132,20 @@ struct EmberStatusView: View {
     }
 }
 
+extension View {
+    /// How pixel art changes between two timeline entries or activity updates: the system's
+    /// fade, or at once for a warning. Only opacity, so it is safe with Reduce Motion.
+    func surfaceArtUpdate(_ rows: [String], atOnce: Bool) -> some View {
+        let transition: AnyTransition = atOnce ? .identity : .opacity
+        return id(rows).transition(transition)
+    }
+
+    /// The same for words.
+    func surfaceTextUpdate(atOnce: Bool) -> some View {
+        contentTransition(atOnce ? .identity : .opacity)
+    }
+}
+
 /// The dark "screen" the pixel art sits on.
 struct WidgetScreen<Content: View>: View {
     let green: Bool
@@ -172,6 +186,7 @@ struct SurfaceEyebrow: View {
                 .font(.emberPixel(11, bold: true, relativeTo: .caption2))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+                .surfaceTextUpdate(atOnce: surface.state == .warning)
         }
     }
 }
@@ -182,7 +197,9 @@ private struct SmallView: View {
     var body: some View {
         VStack(spacing: 2) {
             WidgetScreen(green: surface.green, estimate: surface.state == .stage) {
-                SurfaceArt(rows: surface.art, greenScreen: surface.green).widgetAccentable()
+                SurfaceArt(rows: surface.art, greenScreen: surface.green)
+                    .surfaceArtUpdate(surface.art, atOnce: surface.state == .warning)
+                    .widgetAccentable()
             }
             surface.liveValue
                 .font(.emberDisplay(34, relativeTo: nil))
@@ -197,6 +214,7 @@ private struct SmallView: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
                     .minimumScaleFactor(0.8)
+                    .surfaceTextUpdate(atOnce: true)
             } else if let confirm = surface.confirm {
                 Text("Confirm locally. Ill, pregnant or nursing may be exempt.")
                     .font(.emberText(10, relativeTo: nil))
@@ -219,7 +237,9 @@ private struct MediumView: View {
     var body: some View {
         HStack(spacing: 12) {
             WidgetScreen(green: surface.green, estimate: surface.state == .stage) {
-                SurfaceArt(rows: surface.art, greenScreen: surface.green).widgetAccentable()
+                SurfaceArt(rows: surface.art, greenScreen: surface.green)
+                    .surfaceArtUpdate(surface.art, atOnce: surface.state == .warning)
+                    .widgetAccentable()
             }
             .aspectRatio(1, contentMode: .fit)
             VStack(alignment: .leading, spacing: 3) {
@@ -233,6 +253,7 @@ private struct MediumView: View {
                     .font(.emberText(12, relativeTo: .caption))
                     .lineLimit(surface.confirm == nil ? 3 : 2)
                     .minimumScaleFactor(0.8)
+                    .surfaceTextUpdate(atOnce: surface.state == .warning)
                 if let meter = surface.meter {
                     SurfaceMeter(progress: meter, color: surface.tint.color).widgetAccentable()
                 }
@@ -273,12 +294,16 @@ private struct RectangularView: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            SurfaceArt(rows: surface.art).frame(width: 40, height: 40).widgetAccentable()
+            SurfaceArt(rows: surface.art)
+                .surfaceArtUpdate(surface.art, atOnce: surface.state == .warning)
+                .frame(width: 40, height: 40)
+                .widgetAccentable()
             VStack(alignment: .leading, spacing: 0) {
                 Text(surface.eyebrow)
                     .font(.emberPixel(11, bold: true, relativeTo: nil))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                    .surfaceTextUpdate(atOnce: surface.state == .warning)
                 surface.liveValue
                     .font(.headline.monospacedDigit())
                     .lineLimit(1)
@@ -286,6 +311,7 @@ private struct RectangularView: View {
                     .font(.caption2)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                    .surfaceTextUpdate(atOnce: surface.state == .warning)
             }
             Spacer(minLength: 0)
         }
@@ -317,7 +343,10 @@ private struct CircularView: View {
                 EmptyView()
             } currentValueLabel: {
                 VStack(spacing: 0) {
-                    SurfaceArt(rows: surface.art).frame(width: 22, height: 22).widgetAccentable()
+                    SurfaceArt(rows: surface.art)
+                        .surfaceArtUpdate(surface.art, atOnce: surface.state == .warning)
+                        .frame(width: 22, height: 22)
+                        .widgetAccentable()
                     Text(label).font(.caption2.bold().monospacedDigit())
                 }
             }

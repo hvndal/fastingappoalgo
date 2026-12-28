@@ -56,6 +56,13 @@ struct EndFastButton: View {
     }
 
     private func end() {
+        // The same tap and blip as home, only when the fast really ends here: past 24 hours
+        // `setFasting` only opens the hold.
+        let snapshot = model.snapshot(at: .now)
+        if snapshot.isFasting && !snapshot.requiresEndConfirmation {
+            Haptics.flip(on: false)
+            if snapshot.settings.sounds { Chiptune.play([784, 523]) }
+        }
         model.setFasting(false)
         onEnded()
     }

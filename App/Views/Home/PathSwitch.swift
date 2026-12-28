@@ -49,6 +49,9 @@ struct PathSwitch: View {
 
     private var side: Bool { shown ?? model.isFasting }
 
+    /// Dry and long fasts: nothing flickers, hops, bobs or dithers.
+    private var calm: Bool { model.isDry || model.asks }
+
     var body: some View {
         ZStack(alignment: .topLeading) {
             lightPool
@@ -190,14 +193,16 @@ struct PathSwitch: View {
 
     private var stations: some View {
         ZStack(alignment: .topLeading) {
-            PixelSpriteView(kind: .soupPot, animated: true, greenScreen: model.greenScreen)
+            PixelSpriteView(kind: .soupPot, animated: !calm, greenScreen: model.greenScreen)
                 .frame(width: 144 * scale, height: 144 * scale)
                 .offset(x: 14 * scale, y: (pressed == false ? 3 : 0) * scale)
             PixelSpriteView(kind: model.station,
                             // The ketosis spark holds still.
-                            animated: model.station != .ketosis,
+                            animated: model.station != .ketosis && !calm,
                             greenScreen: model.greenScreen, morph: model.morph)
                 .frame(width: 144 * scale, height: 144 * scale)
+                // Only starting and stopping dither. Stage changes swap the art at once.
+                .emberChangeover(model.isFasting, cell: 6 * scale, animated: !calm)
                 .offset(x: 200 * scale, y: (pressed == true ? 3 : 0) * scale)
         }
         .accessibilityHidden(true)
@@ -212,10 +217,11 @@ struct PathSwitch: View {
     private var ember: some View {
         PixelGrid(rows: SpriteData.buddy[model.face], greenScreen: model.greenScreen)
             .frame(width: 72 * scale, height: 72 * scale)
-            // With Reduce Motion he cross-fades to the new place instead of sliding.
+            .offset(x: emberPosition.x * scale, y: emberPosition.y * scale)
+            // With Reduce Motion he cross-fades to the new place instead of sliding. The offset
+            // is inside the identity, so the one fading out stays where it was.
             .id(reduceMotion ? side : false)
             .transition(.opacity)
-            .offset(x: emberPosition.x * scale, y: emberPosition.y * scale)
     }
 
     // MARK: - Labels
@@ -380,12 +386,12 @@ struct PathSwitch: View {
         if reduceMotion {
             emberX = nil
         } else {
-            withAnimation(.spring(duration: 0.3)) { emberX = nil }
+            withAnimation(EmberMotion.settle) { emberX = nil }
         }
     }
 
     private func hopOnce() {
-        guard !reduceMotion else { return }
+        guard !reduceMotion, !calm else { return }
         Task { @MainActor in
             hop = true
             try? await Task.sleep(for: .milliseconds(120))
@@ -397,7 +403,8 @@ struct PathSwitch: View {
     private func arrive(at fasting: Bool) {
         slide?.cancel()
         guard !reduceMotion else {
-            withAnimation(.linear(duration: 0.15)) {
+            withAnimation(EmberMotion.fading) {
+                bob = false
                 emberX = nil
                 shown = fasting
             }
@@ -407,11 +414,11 @@ struct PathSwitch: View {
         let to = Self.rest(fasting)
         emberX = from
         slide = Task { @MainActor in
-            for step in 1...6 {
-                try? await Task.sleep(for: .milliseconds(58))
+            for step in 1...EmberMotion.walkSteps {
+                try? await Task.sleep(for: EmberMotion.walkStep)
                 if Task.isCancelled { return }
-                emberX = from + ((to - from) * CGFloat(step) / 6 / 3).rounded() * 3
-                bob = step % 2 == 1
+                emberX = from + ((to - from) * CGFloat(step) / CGFloat(EmberMotion.walkSteps) / 3).rounded() * 3
+                bob = step % 2 == 1 && !calm
             }
             bob = false
             emberX = nil

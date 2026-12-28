@@ -151,6 +151,7 @@ struct ReligiousLocationView: View {
         if reader.state == .failed {
             ReligiousCard(title: String(localized: "No position yet"),
                           text: String(localized: "Your location could not be read. Try again, or pick a city."))
+                .screenFadeIn()
         }
     }
 
@@ -161,6 +162,7 @@ struct ReligiousLocationView: View {
         ReligiousNote(String(localized: "Pick a city instead. The times are worked out the same way, on your phone."))
         ReligiousCard(title: String(localized: "Location is off"),
                       text: String(localized: "You can turn it on any time in Settings. We never ask again on our own."))
+            .screenFadeIn()
     }
 
     private func pickCity(isPrimary: Bool) -> some View {

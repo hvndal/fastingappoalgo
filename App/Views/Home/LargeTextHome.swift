@@ -66,14 +66,17 @@ struct LargeTextHome: View {
         Text(state.eyebrow)
             .font(.emberPixel(11, relativeTo: .caption))
             .accessibilityHidden(true)
+            .homeReadoutFade(state.isFasting)
         Text(state.numeral)
             .font(.emberDisplay(80, relativeTo: nil))
             .lineLimit(1)
             .minimumScaleFactor(0.5)
             .accessibilityLabel(Text(state.spokenNumeral))
+            .homeReadoutFade(state.isFasting)
         Text(state.sinceText)
             .font(.emberText(16, weight: .semibold))
             .fixedSize(horizontal: false, vertical: true)
+            .homeReadoutFade(state.isFasting)
         if state.canEdit {
             HomeLink(title: String(localized: "Edit start time"), color: Theme.emberText) {
                 actions.open(.backdate)
@@ -147,7 +150,7 @@ struct LargeTextHome: View {
             .overlay(Rectangle().strokeBorder(current ? Theme.ember : Theme.ink, lineWidth: current ? 3 : 1))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(EmberPressStyle())
         .accessibilityLabel(Text(name))
         .accessibilityHint(Text(hint))
         .accessibilityAddTraits(current ? .isSelected : [])

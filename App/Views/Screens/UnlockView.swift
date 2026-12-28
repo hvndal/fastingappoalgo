@@ -36,6 +36,8 @@ struct UnlockView: View {
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
+                .contentTransition(.opacity)
+                .animation(EmberMotion.fading, value: headline)
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(features, id: \.self) { feature in
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
@@ -68,6 +70,14 @@ struct UnlockView: View {
             }
         }
         .onDisappear { purchases.clearResult() }
+        // Haptics only, under the Haptics setting.
+        .sensoryFeedback(trigger: purchases.isUnlocked) { was, now in
+            !was && now && EmberMotion.hapticsEnabled ? .success : nil
+        }
+        .sensoryFeedback(trigger: purchases.status) { _, status in
+            guard case .failed = status, !purchases.isUnlocked, EmberMotion.hapticsEnabled else { return nil }
+            return .error
+        }
     }
 
     private var headline: String {
@@ -109,6 +119,7 @@ struct UnlockView: View {
                 .accessibilityAddTraits(.isHeader)
             Text(text).font(.emberText(16))
         }
+        .screenFadeIn()
     }
 
     @ViewBuilder

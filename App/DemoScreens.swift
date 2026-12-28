@@ -13,6 +13,7 @@ struct DemoScreens: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(item: $shown) { screen in view(screen.id) }
+            .task { if Demo.motion == "home" { await playHome() } }
             .task {
                 guard let name = Demo.screen else { return }
                 try? await Task.sleep(for: .seconds(1))
@@ -22,6 +23,22 @@ struct DemoScreens: ViewModifier {
                     shown = Screen(id: name)
                 }
             }
+    }
+
+    /// Starts, moves on a stage and stops the timer, as taps would. It starts by backdating to
+    /// now, which unlike the switch never raises the notification prompt over the recording.
+    private func playHome() async {
+        func pause() async { try? await Task.sleep(for: .seconds(2.5)) }
+        await pause()
+        model.backdate(to: .now)
+        await pause()
+        model.backdate(to: .now.addingTimeInterval(-9.25 * 3600))
+        await pause()
+        model.setFasting(false)
+        await pause()
+        model.backdate(to: .now)
+        await pause()
+        model.setFasting(false)
     }
 
     @ViewBuilder

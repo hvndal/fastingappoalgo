@@ -30,7 +30,7 @@ struct StatusChip: View {
             .overlay(Rectangle().strokeBorder(Theme.ink, lineWidth: 2))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(EmberPressStyle())
         .accessibilityLabel(Text("\(chip.spoken). Show details"))
     }
 

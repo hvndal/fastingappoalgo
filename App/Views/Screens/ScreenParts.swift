@@ -81,6 +81,26 @@ extension ScreenScaffold where Footer == EmptyView {
     }
 }
 
+extension View {
+    /// Fades a view in as it appears, moving nothing around it, so it is the same with Reduce
+    /// Motion. Never for warnings or safety text, which appear at once.
+    func screenFadeIn(_ enabled: Bool = true) -> some View {
+        modifier(ScreenFadeIn(enabled: enabled))
+    }
+}
+
+private struct ScreenFadeIn: ViewModifier {
+    let enabled: Bool
+    @State private var shown = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown || !enabled ? 1 : 0)
+            .animation(enabled ? EmberMotion.fading : nil, value: shown)
+            .onAppear { shown = true }
+    }
+}
+
 /// The big pixel buttons: ember for the main action, card for the other one.
 struct ScreenButtonStyle: ButtonStyle {
     var primary = true

@@ -36,7 +36,9 @@ struct RightNowCard: View {
                 Text(howSure)
                     .font(.emberText(12, relativeTo: .caption))
                     .foregroundStyle(Theme.muted)
+                    .screenFadeIn()
                 SourceLink(stage: stage)
+                    .screenFadeIn()
             }
         }
     }

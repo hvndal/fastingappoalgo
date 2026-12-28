@@ -44,8 +44,9 @@ enum Haptics {
         UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true
     }
 
+    /// Ember arriving. Starting a fast feels no heavier than ending one.
     static func flip(on: Bool) {
-        impact(on ? .heavy : .medium)
+        impact(.medium)
     }
 
     /// The wordmark locking at the end of the boot animation.

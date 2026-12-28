@@ -1,13 +1,15 @@
 import SwiftUI
 import UIKit
 
-/// The boot animation plays once, on a cold launch.
+/// The boot animation plays on the first run only, in front of the onboarding. Every later launch
+/// goes straight home.
 enum BootGate {
     static var played = false
 }
 
 /// Page 06, storyboard 01: the glass wakes, a beam of the five stage colours crosses, the
-/// wordmark locks and the whole picture dissolves into the screen behind. Any tap skips it.
+/// wordmark locks and the whole picture dissolves into the screen behind, at twice the
+/// storyboard's speed. Any tap skips it.
 struct BootView: View {
     private let sounds: Bool
     private let onFinish: () -> Void
@@ -22,6 +24,8 @@ struct BootView: View {
     }
 
     private static let cell: CGFloat = 8
+    /// The picture is timed in storyboard milliseconds; this many pass in each real one.
+    private static let speed: Double = 2
     private static let beam: [UInt32] = [0xE8A33D, 0xA8462A, 0xEF7B2D, 0x1C6FA8, 0x6568AD]
     private static let above: [[String]] = [SpriteData.dates[0], SpriteData.boiledEgg[0], SpriteData.brothBowl[0],
                                 SpriteData.saltShaker[0], SpriteData.waterGlass[0], SpriteData.twoCandles[0],
@@ -41,7 +45,7 @@ struct BootView: View {
                 }
             } else {
                 TimelineView(.animation) { timeline in
-                    picture(at: timeline.date.timeIntervalSince(began) * 1000)
+                    picture(at: timeline.date.timeIntervalSince(began) * 1000 * Self.speed)
                 }
             }
         }
@@ -58,12 +62,13 @@ struct BootView: View {
         if reduceMotion {
             try? await Task.sleep(for: .milliseconds(600))
         } else {
-            try? await Task.sleep(for: .milliseconds(900))
-            if Task.isCancelled { return }
+            try? await Task.sleep(for: .milliseconds(450))
+            // A tap may have skipped it while this was waiting.
+            if Task.isCancelled || finished { return }
             Haptics.boot()
             // C5 E5 G5 C6. The ambient audio category keeps the silent switch in charge.
             if sounds { Chiptune.play([523.25, 659.25, 783.99, 1046.5]) }
-            try? await Task.sleep(for: .milliseconds(500))
+            try? await Task.sleep(for: .milliseconds(250))
         }
         if Task.isCancelled { return }
         finish()

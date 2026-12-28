@@ -299,6 +299,7 @@ struct WallpaperView: View {
                         .frame(maxHeight: 420)
                         .frame(maxWidth: .infinity)
                         .accessibilityLabel(Text("Wallpaper preview"))
+                        .screenFadeIn()
                     ShareLink("Save or share", item: Image(uiImage: image),
                               preview: SharePreview("Timeline wallpaper", image: Image(uiImage: image)))
                 }

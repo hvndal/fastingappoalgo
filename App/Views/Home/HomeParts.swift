@@ -15,6 +15,18 @@ struct HomeActions {
     let undo: () -> Void
 }
 
+extension View {
+    /// The readout cross-fades when the timer starts or stops, and for nothing else: the minutes
+    /// tick over, and caution cards and links change, at once.
+    func homeReadoutFade(_ isFasting: Bool) -> some View {
+        ZStack(alignment: .leading) {
+            self.id(isFasting)
+                .transition(.opacity)
+        }
+        .animation(EmberMotion.fading, value: isFasting)
+    }
+}
+
 /// Wordmark and settings.
 struct HomeHeader: View {
     let color: Color
@@ -42,7 +54,7 @@ struct HomeHeader: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line))
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(EmberPressStyle())
             .accessibilityLabel(Text("Settings"))
         }
     }

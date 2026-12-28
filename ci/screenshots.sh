@@ -57,6 +57,38 @@ shot() {
     fi
 }
 
+# record <udid> <name> <seconds> [launch arguments...]
+# A short screen recording. A failed one is noted in the report and never fails the job.
+record() {
+    local udid="$1" name="$2" seconds="$3"
+    shift 3
+    mkdir -p "$out/motion"
+    local file="$out/motion/$name.mp4" log="$out/motion/$name.log"
+    xcrun simctl terminate "$udid" $bundle >/dev/null 2>&1
+    xcrun simctl io "$udid" recordVideo --codec=h264 --force "$file" >"$log" 2>&1 &
+    local recorder=$!
+    for _ in $(seq 40); do
+        grep -q "Recording started" "$log" && break
+        sleep 0.25
+    done
+    xcrun simctl launch "$udid" $bundle "$@" >/dev/null || echo "$name: launch failed (recording)" >> "$report"
+    sleep "$seconds"
+    kill -INT $recorder 2>/dev/null
+    # SIGINT makes it finish the file. Give it time, then stop waiting.
+    for _ in $(seq 60); do
+        kill -0 $recorder 2>/dev/null || break
+        sleep 0.5
+    done
+    kill -9 $recorder 2>/dev/null
+    wait $recorder 2>/dev/null
+    if [ -s "$file" ]; then
+        echo "$name: recorded" >> "$report"
+        rm -f "$log"
+    else
+        echo "$name: recording failed" >> "$report"
+    fi
+}
+
 phone=$(pick iOS 'iPhone 17 Pro$' 'iPhone 17$' 'iPhone 16 Pro$' 'iPhone 16$' 'iPhone')
 tablet=$(pick iOS 'iPad Pro 11-inch' 'iPad Air 11-inch' 'iPad')
 wrist=$(pick watchOS 'Apple Watch Series 1[01] \(46mm\)' 'Apple Watch')
@@ -99,6 +131,12 @@ if [ -n "$phone" ]; then
     xcrun simctl ui "$phone" content_size accessibility-large
     p home-9h-large-text -EmberDemo 9h -EmberDemoSky day
     xcrun simctl ui "$phone" content_size large
+    record "$phone" opening 8 -EmberDemo onboarding -EmberDemoMotion boot
+    record "$phone" home-motion 18 -EmberDemo eating -EmberDemoMotion home -EmberDemoSky day
+    record "$phone" home-dry 7 -EmberDemo dry -EmberDemoSky day
+    xcrun simctl spawn "$phone" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
+    record "$phone" home-motion-reduced 18 -EmberDemo eating -EmberDemoMotion home -EmberDemoSky day
+    xcrun simctl spawn "$phone" defaults write com.apple.Accessibility ReduceMotionEnabled -bool false
     xcrun simctl shutdown "$phone"
 else
     echo "no iPhone simulator" >> "$report"
