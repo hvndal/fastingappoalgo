@@ -3,6 +3,8 @@ import UserNotifications
 
 enum NotificationScheduler {
     private static let prefix = "ember."
+    /// Notes sent in answer to a tap. A refresh that follows must not take them back.
+    private static let notes: Set<String> = ["ember.refeed.end", "ember.longend"]
 
     static func requestAuthorization() async -> Bool {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
@@ -31,6 +33,9 @@ enum NotificationScheduler {
             startLeadMinutes: religious.startReminder ? mode?.startLeadMinutes : nil,
             remindAtEnd: religious.endReminder, now: snapshot.now)
 
+        // A custom window with clock times and water allowed is no religious time.
+        let computed = mode != .custom || snapshot.isDry
+            || religious.custom.start.needsPlace || religious.custom.end.needsPlace
         let center = UNUserNotificationCenter.current()
         for reminder in plan {
             let delay = reminder.date.timeIntervalSinceNow
@@ -38,7 +43,7 @@ enum NotificationScheduler {
             let request = UNNotificationRequest(
                 identifier: reminder.id,
                 content: content(for: reminder, isDry: snapshot.isDry, mode: mode,
-                                 timeZone: religious.place?.timeZone ?? .current),
+                                 timeZone: religious.place?.timeZone ?? .current, computed: computed),
                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false))
             try? await center.add(request)
         }
@@ -46,7 +51,8 @@ enum NotificationScheduler {
 
     static func cancelAll() async {
         let center = UNUserNotificationCenter.current()
-        let ids = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
+        let ids = await center.pendingNotificationRequests().map(\.identifier)
+            .filter { $0.hasPrefix(prefix) && !notes.contains($0) }
         center.removePendingNotificationRequests(withIdentifiers: ids)
     }
 
@@ -68,7 +74,7 @@ enum NotificationScheduler {
     }
 
     private static func content(for reminder: ScheduledReminder, isDry: Bool, mode: ReligiousMode?,
-                                timeZone: TimeZone) -> UNMutableNotificationContent {
+                                timeZone: TimeZone, computed: Bool) -> UNMutableNotificationContent {
         guard let window = reminder.window else { return content(for: reminder.kind, isDry: isDry) }
         var style = Date.FormatStyle(date: .omitted, time: .shortened)
         style.timeZone = timeZone
@@ -92,6 +98,13 @@ enum NotificationScheduler {
             note.body = starting
                 ? String(localized: "Starts at \(window.start.formatted(style)).")
                 : String(localized: "You can eat now. Tap I ATE when you do.")
+            if computed { note.body += " \(EmberText.confirmTimes)" }
+        }
+        // Every computed religious time carries the exemptions. The Jewish start says it above.
+        var saidAbove = false
+        if case .jewish? = mode { saidAbove = starting }
+        if computed && !saidAbove {
+            note.body += " \(EmberText.exemptions)"
         }
         return note
     }
@@ -101,7 +114,7 @@ enum NotificationScheduler {
         switch kind {
         case .phase(let phase):
             content.title = phase.title
-            content.body = phase.subtitle
+            content.body = String(localized: "\(phase.subtitle). Estimate only.")
             content.interruptionLevel = .passive
         case .electrolytes:
             content.title = String(localized: "Electrolytes")

@@ -186,6 +186,51 @@ final class ReligiousScheduleTests: XCTestCase {
         XCTAssertNil(status(.custom, nil, now: now))
     }
 
+    /// Another calculation method moves dawn a little. That is the same fast, so nothing is
+    /// stored that would keep counting once the window has gone.
+    func testASmallMoveOfTheOpenWindowIsNotCarried() {
+        let now = at("Europe/London", 2027, 2, 15)
+        func window(_ method: PrayerMethod) -> FastWindow {
+            ReligiousSchedule.status(.ramadan, settings: ReligiousSettings(place: london, method: method),
+                                     now: now, since: nil, endedAt: nil)!.open!
+        }
+        let before = window(.muslimWorldLeague), after = window(.isna)
+        XCTAssertNotEqual(before.start, after.start)
+        XCTAssertFalse(ReligiousSchedule.needsCarry(from: before, to: after, now: now))
+    }
+
+    func testARemovedOrReplacedWindowIsCarried() {
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        func window(_ from: Double) -> FastWindow {
+            FastWindow(start: start.addingTimeInterval(from * 3600),
+                       end: start.addingTimeInterval((from + 12) * 3600))
+        }
+        let now = start.addingTimeInterval(9 * 3600)
+        XCTAssertTrue(ReligiousSchedule.needsCarry(from: window(0), to: nil, now: now))
+        XCTAssertTrue(ReligiousSchedule.needsCarry(from: window(0), to: window(8), now: now))
+        XCTAssertFalse(ReligiousSchedule.needsCarry(from: window(0), to: window(1), now: now))
+    }
+
+    /// Even a small move may not take a long fast back under 24 hours.
+    func testASmallMoveCannotShortenALongFast() {
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        let before = FastWindow(start: start, end: start.addingTimeInterval(25 * 3600))
+        let after = FastWindow(start: start.addingTimeInterval(3600), end: before.end)
+        XCTAssertTrue(ReligiousSchedule.needsCarry(from: before, to: after,
+                                                   now: start.addingTimeInterval(24.5 * 3600)))
+    }
+
+    func testNoProgressThroughAWindowOfADayOrMore() {
+        let settings = ReligiousSettings(place: jerusalem)
+        let after = at("Asia/Jerusalem", 2027, 1, 1)
+        let yomKippur = ReligiousSchedule.windows(.jewish(.yomKippur), settings: settings,
+                                                  endingAfter: after, limit: 1)[0]
+        XCTAssertFalse(yomKippur.allowsProgress)
+        let minor = ReligiousSchedule.windows(.jewish(.gedaliah), settings: settings,
+                                              endingAfter: after, limit: 1)[0]
+        XCTAssertTrue(minor.allowsProgress)
+    }
+
     /// London in June never gets dark enough for the usual dawn angle.
     func testHighLatitudeSummerStillHasADawn() {
         let dawn = ReligiousCalendar.ramadanWindow(on: at("Europe/London", 2027, 6, 21), at: london.coordinate,

@@ -51,7 +51,7 @@ struct MainView: View {
             .onChange(of: model.religiousEndedAt) { _, _ in dropStaleQuestions() }
             .modifier(HomeStatusBar(darkSky: darkSky,
                                     covered: sheet != nil || model.isConfirmingEnd || confirmingEarly
-                                        || !model.safetyAcknowledged))
+                                        || model.breakFastHours != nil || !model.safetyAcknowledged))
     }
 
     /// Opening a link never ends a fast. It only shows the question the fast would need.

@@ -33,6 +33,9 @@ struct EmberStateApp: App {
                 // A change that arrived from the watch.
                 .onReceive(NotificationCenter.default.publisher(for: WatchSync.didApply)
                     .receive(on: RunLoop.main)) { _ in model.reload() }
+                // A change made by an intent while the app was on screen.
+                .onReceive(NotificationCenter.default.publisher(for: FastController.didRefresh)
+                    .receive(on: RunLoop.main)) { _ in model.reload() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

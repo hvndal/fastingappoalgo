@@ -95,8 +95,13 @@ struct HomeState {
             }
         }
         var time = window != nil ? placeTime(start) : start.formatted(date: .omitted, time: .shortened)
-        if !Calendar.current.isDate(start, inSameDayAs: now) {
-            time += " " + start.formatted(.dateTime.weekday(.abbreviated))
+        // A window's times, and so its day, are those of the chosen place.
+        var calendar = Calendar.current
+        if window != nil { calendar.timeZone = ReligiousTimes.zone(snapshot.religiousSettings) }
+        if !calendar.isDate(start, inSameDayAs: now) {
+            var day = Date.FormatStyle.dateTime.weekday(.abbreviated)
+            day.timeZone = calendar.timeZone
+            time += " " + start.formatted(day)
         }
         return String(localized: "since \(time)")
     }
@@ -189,7 +194,12 @@ struct HomeState {
                 ? "" : ReligiousTimes.day(next.start, snapshot.religiousSettings, now: now) + " "
             return withCity(String(localized: "Next: \(day)\(placeTime(next.start))"))
         }
-        if snapshot.religious == nil { return String(localized: "Add your city to see the times.") }
+        if snapshot.religious == nil {
+            // With a city set there are places too far north or south for some times.
+            return snapshot.religiousSettings.place == nil
+                ? String(localized: "Add your city to see the times.")
+                : String(localized: "Sun times could not be worked out here.")
+        }
         return String(localized: "The trail starts when you stop eating.")
     }
 
@@ -228,6 +238,10 @@ struct HomeState {
         switch religiousMode {
         case .ramadan?: startLabel = String(localized: "DAWN \(time)")
         default: startLabel = String(localized: "START \(time)")
+        }
+        // A window of 24 hours or more gets no end marker and no place along the way.
+        guard window.allowsProgress else {
+            return .dry(startLabel: startLabel, endLabel: nil, progress: nil)
         }
         let length = window.end.timeIntervalSince(window.start)
         return .dry(startLabel: startLabel, endLabel: placeTime(window.end),

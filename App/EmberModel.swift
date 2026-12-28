@@ -17,6 +17,8 @@ final class EmberModel: ObservableObject {
     /// Set when "I ate" was tapped on a fast of 24 hours or more: show a hold-to-confirm
     /// that calls `confirmEndFast()`.
     @Published var isConfirmingEnd = false
+    /// Set while the break-fast screen covers the app.
+    @Published var breakFastHours: Double?
     /// The fast just ended, for an "Undo".
     @Published private(set) var lastEnded: FastController.EndedFast?
 
@@ -47,9 +49,13 @@ final class EmberModel: ObservableObject {
             startTime = .now
             lastEnded = nil
             Task {
-                _ = await NotificationScheduler.requestAuthorization()
+                // Stored before anything is asked, so the start is not lost or moved while a
+                // permission prompt is up.
                 await FastController.start()
                 reload()
+                if await NotificationScheduler.requestAuthorization() {
+                    await FastController.refresh()
+                }
             }
         } else if snapshot.requiresEndConfirmation {
             isConfirmingEnd = true

@@ -93,4 +93,6 @@ custom ping times.
 - A window fast keeps counting for 12h after its end unless "I ate" is tapped, or until the next window starts.
 - Ramadan windows exist only in the computed Umm al-Qura month, with a one-day sighting offset either way.
 - Fasts over a day that have a fixed end (Yom Kippur) show the countdown to nightfall, but no meter.
+- A change of city or method that moves the open window by two hours or less counts as the same fast. A larger
+  move, or removing the window, carries the running fast on as an ordinary timer.
 - "Call for help" picks the emergency number from the phone's region (911, 999, 000, 111, 101, else 112).

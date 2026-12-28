@@ -1,10 +1,31 @@
 import Foundation
 import WidgetKit
 
+/// Runs refreshes one after another, so that an older plan is never written over a newer one:
+/// for instance salt pings added after a change to a dry mode had already cleared them.
+private actor RefreshQueue {
+    static let shared = RefreshQueue()
+    private var last: Task<Void, Never>?
+
+    func run(_ work: @escaping @Sendable () async -> Void) async {
+        let previous = last
+        let task = Task {
+            await previous?.value
+            await work()
+        }
+        last = task
+        await task.value
+    }
+}
+
 /// The one place a fast is started, ended or changed, for the app, widgets, controls, Siri,
 /// Shortcuts and the watch. A fast of 24 hours or more is only ended by the
 /// `...AfterConfirmation` calls, which need a hold-to-confirm or an intent confirmation first.
 enum FastController {
+    /// Posted after the stored state changed, so that an open app reads it again. A control or
+    /// the Action button can end a fast while the app is on screen.
+    static let didRefresh = Notification.Name("EmberFastDidRefresh")
+
     /// What "I ate" removed, kept in memory only so it can be undone.
     struct EndedFast: Equatable, Sendable {
         let manualStart: Date?
@@ -97,18 +118,22 @@ enum FastController {
 
     /// Re-derives notifications, the Live Activity and widgets from the stored state.
     static func refresh() async {
-        // The watch has no reminders or Live Activity of its own: the iPhone's are mirrored to it.
-        #if os(iOS)
-        let snapshot = EmberSnapshot.current()
-        let unlocked = SharedStore.shared.isUnlocked
-        await NotificationScheduler.reschedule(for: snapshot, unlocked: unlocked)
-        await LiveActivityController.sync(snapshot, unlocked: unlocked)
-        #endif
-        WidgetCenter.shared.reloadAllTimelines()
-        #if os(iOS)
-        if #available(iOS 18.0, *) {
-            ControlCenter.shared.reloadAllControls()
+        await RefreshQueue.shared.run {
+            // The watch has no reminders or Live Activity of its own: the iPhone's are mirrored
+            // to it.
+            #if os(iOS)
+            let snapshot = EmberSnapshot.current()
+            let unlocked = SharedStore.shared.isUnlocked
+            await NotificationScheduler.reschedule(for: snapshot, unlocked: unlocked)
+            await LiveActivityController.sync(snapshot, unlocked: unlocked)
+            #endif
+            WidgetCenter.shared.reloadAllTimelines()
+            #if os(iOS)
+            if #available(iOS 18.0, *) {
+                ControlCenter.shared.reloadAllControls()
+            }
+            #endif
         }
-        #endif
+        NotificationCenter.default.post(name: didRefresh, object: nil)
     }
 }

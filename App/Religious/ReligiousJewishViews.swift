@@ -159,9 +159,13 @@ struct ReligiousEveContent: View {
             }
             ReligiousCard(title: String(localized: "On medicines?"), isWarning: true,
                           text: String(localized: "Ask your doctor before fasting. Many traditions exempt people who are ill."))
-            ReligiousToggleRow(title: String(localized: "Remind me 1 hour before"),
-                               subtitle: String(localized: "One quiet notification"),
-                               isOn: model.religiousReminder(\.startReminder))
+            // Reminders are only sent for a fast that is followed, so the switch is not offered
+            // for one that is not.
+            if ReligiousTimes.follows(fast, selectedMode: model.selectedMode) {
+                ReligiousToggleRow(title: String(localized: "Remind me 1 hour before"),
+                                   subtitle: String(localized: "One quiet notification"),
+                                   isOn: model.religiousReminder(\.startReminder))
+            }
         } else {
             ReligiousCard(title: String(localized: "No times to show"),
                           text: String(localized: "Sun times could not be worked out here. Try a nearby city."))

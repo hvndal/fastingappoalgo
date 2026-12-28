@@ -39,13 +39,12 @@ struct EmberRootOverlays: ViewModifier {
     @AppStorage(Appearance.key) private var appearance = Appearance.system.rawValue
     /// On a first run the onboarding plays the boot itself, because it covers this view.
     @State private var booting = !BootGate.played && SharedStore.shared.safetyAcknowledged
-    @State private var breakFastHours: Double?
 
     func body(content: Content) -> some View {
         content
             .overlay {
-                if let hours = breakFastHours {
-                    BreakFastView(elapsedHours: hours) { breakFastHours = nil }
+                if let hours = model.breakFastHours {
+                    BreakFastView(elapsedHours: hours) { model.breakFastHours = nil }
                         .accessibilityAddTraits(.isModal)
                 }
             }
@@ -61,7 +60,7 @@ struct EmberRootOverlays: ViewModifier {
                 // Never offer food and water inside a dry window that is still open.
                 guard let ended, ReminderPlan.needsRefeedNote(elapsedHours: ended.elapsedHours),
                       model.snapshot(at: .now).allowsDrinkPrompts else { return }
-                breakFastHours = ended.elapsedHours
+                model.breakFastHours = ended.elapsedHours
             }
             .onAppear { (Appearance(rawValue: appearance) ?? .system).apply() }
             .onChange(of: appearance) { _, new in (Appearance(rawValue: new) ?? .system).apply() }

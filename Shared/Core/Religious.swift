@@ -122,6 +122,20 @@ public enum ReligiousSchedule {
     /// Long enough to reach the 30 hour dry warning, short enough not to run for weeks.
     public static let carryHours = 12.0
 
+    /// The furthest a window's start can move and still be the same fast.
+    static let sameFastShift = 2.0 * 3600
+
+    /// Whether a change of style, city or window that turned the open window `before` into
+    /// `after` must carry the running fast on as an ordinary timer.
+    ///
+    /// A window that only moved a little, as with another calculation method, is still the same
+    /// fast: a timer stored for it would keep counting long after the window had gone. It is
+    /// carried all the same when the move would take a long fast back under 24 hours.
+    public static func needsCarry(from before: FastWindow, to after: FastWindow?, now: Date) -> Bool {
+        guard let after, abs(after.start.timeIntervalSince(before.start)) <= sameFastShift else { return true }
+        return EndGuard.startChangeRequiresConfirmation(current: before.start, proposed: after.start, now: now)
+    }
+
     /// Windows that end after `date`, earliest first. Empty when a place is needed and missing.
     public static func windows(_ mode: ReligiousMode, settings: ReligiousSettings,
                                endingAfter date: Date, limit: Int) -> [FastWindow] {

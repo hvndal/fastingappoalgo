@@ -59,8 +59,13 @@ final class WatchModel: ObservableObject {
         let snapshot = snapshot()
         // The iPhone may have ended the fast a screen here is asking about.
         switch screen {
-        case .confirmEnd, .earlyEnd, .stop, .unwell, .electrolytes:
+        case .confirmEnd, .earlyEnd, .stop, .unwell:
             if !snapshot.isFasting { screen = nil }
+        case .electrolytes:
+            // A dry window may have opened since the tip came up.
+            if !snapshot.isFasting || !snapshot.allowsDrinkPrompts { screen = nil }
+        case .refeed:
+            if !snapshot.allowsDrinkPrompts { screen = nil }
         default:
             break
         }

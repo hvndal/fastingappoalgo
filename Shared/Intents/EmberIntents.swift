@@ -200,7 +200,9 @@ struct TimeUntilFastEndsIntent: AppIntent {
             return ("\(snapshot.elapsedText) in. \(warning)", plain)
         }
         if mode != nil && snapshot.religious == nil {
-            return ("Open EmberState and pick your city to get the times.", plain)
+            return snapshot.religiousSettings.place == nil
+                ? ("Open EmberState and pick your city to get the times.", plain)
+                : ("Sun times could not be worked out for your city.", plain)
         }
         // Counting down, and the answer when the user ate before the window ended.
         if let window = snapshot.religious?.current {
@@ -229,6 +231,8 @@ struct TimeUntilFastEndsIntent: AppIntent {
                 return ("You're not fasting right now.", plain)
             }
             var style = Date.FormatStyle.dateTime.weekday(.wide).hour().minute()
+            // A weekday alone would read as this week.
+            if next.start.timeIntervalSince(snapshot.now) > 6 * 86400 { style = style.month(.wide).day() }
             style.timeZone = zone
             let text = String(localized: "You're not fasting right now. The next fast begins \(next.start.formatted(style)).")
             return (religious(text), EmberSnippetView(surface: surface,

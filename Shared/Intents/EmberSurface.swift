@@ -194,7 +194,7 @@ struct EmberSurface {
             // A window of 24 hours or more gets a clock to its end, never a meter.
             meter = inside.flatMap { window -> Double? in
                 let length = window.end.timeIntervalSince(window.start)
-                guard length > 0, !EndGuard.requiresConfirmation(elapsedHours: length / 3600) else { return nil }
+                guard length > 0, window.allowsProgress else { return nil }
                 return min(1, max(0, now.timeIntervalSince(window.start) / length))
             }
 

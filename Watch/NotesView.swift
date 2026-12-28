@@ -77,7 +77,9 @@ struct NotesView: View {
     private var times: String? {
         guard let mode else { return nil }
         guard let window = snapshot.religious?.current ?? snapshot.religious?.next else {
-            return String(localized: "Pick a city on your iPhone to see times.")
+            return snapshot.religiousSettings.place == nil
+                ? String(localized: "Pick a city on your iPhone to see times.")
+                : String(localized: "Sun times could not be worked out here.")
         }
         let later = window.start.timeIntervalSince(snapshot.now) > 12 * 3600
         let start = snapshot.clock(window.start, weekday: later)

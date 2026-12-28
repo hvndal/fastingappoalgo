@@ -502,7 +502,8 @@ struct ReligiousActiveView: View {
 
     @ViewBuilder
     private var undoLink: some View {
-        if model.lastEnded != nil {
+        // As on home, a long fast ended by a hold has no Undo.
+        if let ended = model.lastEnded, !EndGuard.requiresConfirmation(elapsedHours: ended.elapsedHours) {
             Button { model.undoEnd() } label: { ReligiousLinkLabel(String(localized: "Undo")) }
         }
     }

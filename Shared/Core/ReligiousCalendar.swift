@@ -43,6 +43,12 @@ public struct FastWindow: Equatable, Sendable {
     }
 
     public func contains(_ date: Date) -> Bool { date >= start && date < end }
+
+    /// Whether progress through the window may be drawn. Never for one of 24 hours or more,
+    /// such as Yom Kippur: nothing measures the way to 24 hours.
+    public var allowsProgress: Bool {
+        !EndGuard.requiresConfirmation(elapsedHours: end.timeIntervalSince(start) / 3600)
+    }
 }
 
 /// Dates and times are calculated estimates; the app always says to confirm them locally.

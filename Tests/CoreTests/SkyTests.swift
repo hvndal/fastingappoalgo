@@ -51,6 +51,23 @@ final class SolarTests: XCTestCase {
                                 edge: .setting, calendar: utc))
     }
 
+    /// Samoa and the Line Islands keep clocks a day ahead of where the sun puts them.
+    func testSunTimesFallOnTheAskedDayPastTheDateLine() {
+        let places = [("Pacific/Apia", -13.83, -171.76), ("Pacific/Tongatapu", -21.14, -175.20),
+                      ("Pacific/Kiritimati", 1.87, -157.43), ("Pacific/Auckland", -36.85, 174.76),
+                      ("Pacific/Honolulu", 21.31, -157.86), ("America/Adak", 51.88, -176.66)]
+        for (zone, latitude, longitude) in places {
+            var local = Calendar(identifier: .gregorian)
+            local.timeZone = TimeZone(identifier: zone)!
+            let day = local.date(from: DateComponents(year: 2027, month: 3, day: 20, hour: 12))!
+            for edge in [Solar.Edge.rising, .setting] {
+                let time = Solar.time(on: day, at: Coordinate(latitude: latitude, longitude: longitude),
+                                      zenith: Solar.horizonZenith, edge: edge, calendar: local)!
+                XCTAssertEqual(local.component(.day, from: time), 20, "\(zone) \(edge)")
+            }
+        }
+    }
+
     func testRamadanRunsDawnToSunset() {
         let window = ReligiousCalendar.ramadanWindow(
             on: date(2027, 2, 15), at: Coordinate(latitude: 21.42, longitude: 39.83),

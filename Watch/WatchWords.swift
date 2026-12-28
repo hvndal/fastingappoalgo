@@ -14,6 +14,8 @@ extension EmberSnapshot {
     func clock(_ date: Date, weekday: Bool = false) -> String {
         var style = weekday ? Date.FormatStyle().weekday(.abbreviated).hour().minute()
             : Date.FormatStyle(date: .omitted, time: .shortened)
+        // A weekday alone would read as this week.
+        if weekday && date.timeIntervalSince(now) > 6 * 86400 { style = style.month(.abbreviated).day() }
         style.timeZone = placeTimeZone
         return date.formatted(style)
     }

@@ -22,6 +22,8 @@ struct HoldToConfirmButton: View {
     @State private var hold: Task<Void, Never>?
     /// Set once a press is used up, so it cannot start again until the finger lifts.
     @State private var spent = false
+    /// True while the gesture is alive. It also falls back when the system takes the touch away.
+    @GestureState private var pressing = false
 
     init(title: String, accessibilityTitle: String, duration: Double = 1.2, action: @escaping () -> Void) {
         self.title = title
@@ -51,6 +53,7 @@ struct HoldToConfirmButton: View {
             .contentShape(Rectangle())
             .highPriorityGesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($pressing) { _, down, _ in down = true }
                     .onChanged { value in
                         let inside = CGRect(origin: .zero, size: size).insetBy(dx: -20, dy: -20)
                             .contains(value.location)
@@ -65,6 +68,13 @@ struct HoldToConfirmButton: View {
                         cancel()
                         spent = false
                     })
+            // A scroll or a sheet swipe can cancel the gesture without `onEnded`: the hold
+            // must not run on by itself.
+            .onChange(of: pressing) { _, down in
+                guard !down else { return }
+                cancel()
+                spent = false
+            }
             .onDisappear { cancel() }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(accessibilityTitle))

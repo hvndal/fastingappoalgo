@@ -30,8 +30,14 @@ public enum Solar {
         func rad(_ d: Double) -> Double { d * .pi / 180 }
         func deg(_ r: Double) -> Double { r * 180 / .pi }
 
+        // Where the clocks are on the far side of the date line from the sun (Samoa, Tonga),
+        // noon counted from UTC midnight lands on the next civil day, so move it back.
+        let noonOnClock = 720 - 4 * place.longitude
+            + Double(calendar.timeZone.secondsFromGMT(for: midnight)) / 60
+        let dayShift = (noonOnClock / 1440).rounded(.down) * 1440
+
         // First guess local solar noon, then refine with the sun's position at the result.
-        var minutes = 720 - 4 * place.longitude
+        var minutes = 720 - 4 * place.longitude - dayShift
         for _ in 0..<3 {
             let julian = midnight.timeIntervalSince1970 / 86400 + 2440587.5 + minutes / 1440
             let t = (julian - 2451545) / 36525
@@ -56,7 +62,8 @@ public enum Solar {
                 - tan(rad(place.latitude)) * tan(declination)
             guard cosHour >= -1, cosHour <= 1 else { return nil }
             let hourAngle = deg(acos(cosHour))
-            minutes = 720 - 4 * (place.longitude + (edge == .rising ? hourAngle : -hourAngle)) - equationOfTime
+            minutes = 720 - 4 * (place.longitude + (edge == .rising ? hourAngle : -hourAngle))
+                - equationOfTime - dayShift
         }
         return midnight.addingTimeInterval(minutes * 60)
     }

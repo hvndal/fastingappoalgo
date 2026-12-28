@@ -76,12 +76,14 @@ struct SharedStore {
         nonmutating set { defaults.set(newValue, forKey: Key.religiousEndedAt) }
     }
 
-    /// A change of style, city or window must never end a running fast: if it moves or removes
-    /// the open window, that fast carries on as an ordinary timer.
+    /// A change of style, city or window must never end a running fast: if it removes the open
+    /// window, or moves it to another fast, that fast carries on as an ordinary timer.
     private func keepingOpenWindowFast(_ change: () -> Void) {
         let before = EmberSnapshot.current(store: self).religious?.open
         change()
-        guard let before, EmberSnapshot.current(store: self).religious?.open?.start != before.start
+        let after = EmberSnapshot.current(store: self)
+        guard let before,
+              ReligiousSchedule.needsCarry(from: before, to: after.religious?.open, now: after.now)
         else { return }
         startTime = min(startTime ?? before.start, before.start)
     }
