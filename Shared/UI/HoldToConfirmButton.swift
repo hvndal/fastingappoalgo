@@ -1,5 +1,9 @@
 import SwiftUI
+#if os(watchOS)
+import WatchKit
+#else
 import UIKit
+#endif
 
 /// Press and hold for 1.2 seconds to confirm. A single or double tap does nothing; letting
 /// go early or sliding more than 20pt off cancels. VoiceOver, Switch Control and Voice
@@ -70,18 +74,27 @@ struct HoldToConfirmButton: View {
 
     private func begin() {
         hold = Task { @MainActor in
-            let tick = UIImpactFeedbackGenerator(style: .rigid)
             for next in 1...Self.steps {
                 try? await Task.sleep(for: .seconds(duration / Double(Self.steps)))
                 if Task.isCancelled { return }
                 step = next
-                if next < Self.steps && next % (Self.steps / 4) == 0 { tick.impactOccurred() }
+                if next < Self.steps && next % (Self.steps / 4) == 0 { Self.haptic(done: false) }
             }
             spent = true
             hold = nil
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            Self.haptic(done: true)
             action()
         }
+    }
+
+    /// A tick at each quarter of the hold, and a firmer one when it completes.
+    @MainActor
+    private static func haptic(done: Bool) {
+        #if os(watchOS)
+        WKInterfaceDevice.current().play(done ? .stop : .click)
+        #else
+        UIImpactFeedbackGenerator(style: done ? .medium : .rigid).impactOccurred()
+        #endif
     }
 
     private func cancel() {

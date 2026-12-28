@@ -8,13 +8,31 @@ struct EmberStateApp: App {
     @StateObject private var model = EmberModel()
     @Environment(\.scenePhase) private var scenePhase
 
+    #if DEBUG
+    /// Before the model reads the store.
+    init() {
+        Demo.apply()
+        if Demo.state != nil || Demo.screen != nil { BootGate.played = true }
+    }
+    #endif
+
     var body: some Scene {
         WindowGroup {
             MainView()
+                .modifier(EmberRootOverlays())
+                #if DEBUG
+                .modifier(DemoScreens())
+                #endif
                 .environmentObject(model)
                 .environmentObject(purchases)
                 .tint(Theme.ember)
-                .task { await purchases.load() }
+                .task {
+                    EmberShortcuts.updateAppShortcutParameters()
+                    await purchases.load()
+                }
+                // A change that arrived from the watch.
+                .onReceive(NotificationCenter.default.publisher(for: WatchSync.didApply)
+                    .receive(on: RunLoop.main)) { _ in model.reload() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

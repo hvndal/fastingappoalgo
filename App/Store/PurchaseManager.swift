@@ -5,10 +5,20 @@ import StoreKit
 final class PurchaseManager: ObservableObject {
     static let productID = "lifetime_unlock"
 
+    /// What the unlock screen says about the last thing the user asked for.
+    enum Status: Equatable {
+        case idle, purchasing, restoring
+        /// Waiting for someone's approval. It unlocks by itself once given.
+        case pending
+        case failed(String)
+        case restored, nothingToRestore
+    }
+
     @Published private(set) var product: Product?
     @Published private(set) var isUnlocked = SharedStore.shared.isUnlocked
-    @Published private(set) var isWorking = false
-    @Published var message: String?
+    @Published private(set) var status = Status.idle
+
+    var isWorking: Bool { status == .purchasing || status == .restoring }
 
     private var updates: Task<Void, Never>?
 
@@ -31,45 +41,51 @@ final class PurchaseManager: ObservableObject {
     }
 
     func purchase() async {
+        guard !isWorking else { return }
+        status = .purchasing
         if product == nil { await load() }
         guard let product else {
-            message = String(localized: "The store is not available right now.")
+            status = .failed(String(localized: "The store is not available right now."))
             return
         }
-        isWorking = true
-        defer { isWorking = false }
         do {
             switch try await product.purchase() {
             case .success(let result):
                 if case .verified(let transaction) = result {
                     await transaction.finish()
                     await refreshEntitlement()
+                    status = .idle
                 } else {
-                    message = String(localized: "The purchase could not be verified.")
+                    status = .failed(String(localized: "The purchase could not be verified."))
                 }
             case .pending:
-                message = String(localized: "Waiting for approval.")
+                status = .pending
             case .userCancelled:
-                break
+                status = .idle
             @unknown default:
-                break
+                status = .idle
             }
         } catch {
-            message = error.localizedDescription
+            status = .failed(error.localizedDescription)
         }
     }
 
     func restore() async {
-        isWorking = true
-        defer { isWorking = false }
+        guard !isWorking else { return }
+        status = .restoring
         do {
             try await AppStore.sync()
         } catch {
-            message = error.localizedDescription
+            status = .failed(error.localizedDescription)
             return
         }
         await refreshEntitlement()
-        if !isUnlocked { message = String(localized: "No previous purchase found.") }
+        status = isUnlocked ? .restored : .nothingToRestore
+    }
+
+    /// Forgets a finished result, so the screen starts clean next time. A pending purchase stays.
+    func clearResult() {
+        if !isWorking && status != .pending { status = .idle }
     }
 
     func refreshEntitlement() async {

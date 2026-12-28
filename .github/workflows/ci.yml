@@ -6,7 +6,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Select the newest Xcode
@@ -16,10 +16,20 @@ jobs:
           xcodebuild -version
       - name: Logic tests
         run: swift test
-      - name: Build app and widgets
+      - name: Build app, widgets and watch app
         run: |
           set -o pipefail
           xcodebuild -project EmberState.xcodeproj -scheme EmberState \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd \
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD" || true
-          grep -q "BUILD SUCCEEDED" build.log || { grep -B2 -A4 "error:" build.log | head -150; tail -40 build.log; exit 1; }
+          grep -q "BUILD SUCCEEDED" build.log || { grep -B2 -A4 "error:" build.log | head -300; tail -40 build.log; exit 1; }
+          grep -E "\.swift:[0-9]+:[0-9]+: warning:" build.log | sed 's|.*/fastingappoalgo/||' | sort -u | head -80 || true
+      - name: Screenshots on the simulators
+        run: ci/screenshots.sh build/dd build/shots
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: build/shots
+          if-no-files-found: ignore

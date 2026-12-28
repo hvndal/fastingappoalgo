@@ -8,9 +8,14 @@ extension Color {
     }
 
     init(light: UInt32, dark: UInt32) {
+        #if os(watchOS)
+        // The watch is always dark.
+        self.init(hex: dark)
+        #else
         self.init(uiColor: UIColor { traits in
             UIColor(Color(hex: traits.userInterfaceStyle == .dark ? dark : light))
         })
+        #endif
     }
 }
 

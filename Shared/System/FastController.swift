@@ -75,9 +75,11 @@ enum FastController {
         store.lastMealHeavyCarbs = false
         if ReligiousMode(presetID: store.selectedMode) != nil { store.religiousEndedAt = snapshot.now }
         await refresh()
+        #if os(iOS)
         if ReminderPlan.needsRefeedNote(elapsedHours: ended.elapsedHours) {
             await NotificationScheduler.sendRefeedNote()
         }
+        #endif
         return .ended(ended)
     }
 
@@ -93,13 +95,18 @@ enum FastController {
 
     /// Re-derives notifications, the Live Activity and widgets from the stored state.
     static func refresh() async {
+        // The watch has no reminders or Live Activity of its own: the iPhone's are mirrored to it.
+        #if os(iOS)
         let snapshot = EmberSnapshot.current()
         let unlocked = SharedStore.shared.isUnlocked
         await NotificationScheduler.reschedule(for: snapshot, unlocked: unlocked)
         await LiveActivityController.sync(snapshot, unlocked: unlocked)
+        #endif
         WidgetCenter.shared.reloadAllTimelines()
+        #if os(iOS)
         if #available(iOS 18.0, *) {
             ControlCenter.shared.reloadAllControls()
         }
+        #endif
     }
 }

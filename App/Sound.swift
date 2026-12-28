@@ -37,7 +37,24 @@ enum Chiptune {
 
 @MainActor
 enum Haptics {
+    /// The "Haptics" switch in settings. On unless turned off. Every haptic here checks it.
+    static let enabledKey = "haptics"
+
+    static var enabled: Bool {
+        UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true
+    }
+
     static func flip(on: Bool) {
-        UIImpactFeedbackGenerator(style: on ? .heavy : .medium).impactOccurred()
+        impact(on ? .heavy : .medium)
+    }
+
+    /// The wordmark locking at the end of the boot animation.
+    static func boot() {
+        impact(.soft)
+    }
+
+    private static func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle) {
+        guard enabled else { return }
+        UIImpactFeedbackGenerator(style: style).impactOccurred()
     }
 }

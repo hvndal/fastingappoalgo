@@ -1,171 +1,116 @@
 import SwiftUI
 
+/// The root screen: home, and everything that opens over it.
 struct MainView: View {
     @EnvironmentObject private var model: EmberModel
-    @State private var sheet: Sheet?
-
-    enum Sheet: String, Identifiable {
-        case settings, presets, backdate
-        var id: String { rawValue }
-    }
+    @State private var sheet: HomeSheet?
+    /// "I ate" inside a dry window that is still open.
+    @State private var confirmingEarly = false
+    @State private var darkSky = false
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { timeline in
-            content(model.snapshot(at: timeline.date))
-        }
-        .background(Theme.paper.ignoresSafeArea())
-        .sheet(item: $sheet) { item in
-            switch item {
-            case .settings: SettingsView()
-            case .presets: PresetsView()
-            case .backdate: BackdateView()
+        HomeView(open: { sheet = $0 }, askEarlyEnd: { confirmingEarly = true }, darkSky: $darkSky)
+            .background(Theme.paper.ignoresSafeArea())
+            .overlay {
+                // Together with the sheet's own dimming this gives the darker scrim behind
+                // the hold-to-end sheet.
+                Color.black
+                    .opacity(model.isConfirmingEnd ? 0.45 : 0)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                    .animation(.easeOut(duration: 0.2), value: model.isConfirmingEnd)
             }
-        }
-        .sheet(isPresented: $model.isConfirmingEnd) { endLongFast }
-        .fullScreenCover(isPresented: Binding(get: { !model.safetyAcknowledged }, set: { _ in })) {
-            SafetyView(isOnboarding: true)
+            .sheet(item: $sheet) { item in
+                switch item {
+                case .settings: SettingsView()
+                case .backdate: BackdateView()
+                case .rightNow: RightNowSheet()
+                case .whenToStop: WhenToStopView()
+                case .unwell: ReligiousUnwellSheet()
+                case .religious: ReligiousHomeView()
+                }
+            }
+            .sheet(isPresented: $model.isConfirmingEnd) { longFast }
+            .alert(Text("End today's fast?"), isPresented: $confirmingEarly) {
+                Button("End fast") { endEarly() }
+                Button("Keep fasting", role: .cancel) {}
+            } message: {
+                Text(earlyEndMessage)
+            }
+            .fullScreenCover(isPresented: Binding(get: { !model.safetyAcknowledged }, set: { _ in })) {
+                SafetyView(isOnboarding: true)
+            }
+            // "I ATE" on a widget or the Live Activity, where ending needs a confirmation.
+            .onOpenURL { url in
+                guard url.scheme == "emberstate", url.host() == "ate" else { return }
+                askToEnd()
+            }
+            // Ended from a control, Siri or the watch while the question was open.
+            .onChange(of: model.startTime) { _, _ in dropStaleQuestions() }
+            .onChange(of: model.religiousEndedAt) { _, _ in dropStaleQuestions() }
+            .modifier(HomeStatusBar(darkSky: darkSky,
+                                    covered: sheet != nil || model.isConfirmingEnd || confirmingEarly
+                                        || !model.safetyAcknowledged))
+    }
+
+    /// Opening a link never ends a fast. It only shows the question the fast would need.
+    private func askToEnd() {
+        model.reload()
+        guard model.safetyAcknowledged else { return }
+        let wasCovered = sheet != nil
+        sheet = nil
+        Task { @MainActor in
+            // A second sheet cannot open while the first is still closing.
+            if wasCovered { try? await Task.sleep(for: .milliseconds(600)) }
+            let snapshot = model.snapshot(at: .now)
+            guard snapshot.isFasting else { return }
+            if snapshot.requiresEndConfirmation {
+                model.isConfirmingEnd = true
+            } else if snapshot.isDry && snapshot.religious?.current != nil {
+                confirmingEarly = true
+            }
         }
     }
 
-    private var endLongFast: some View {
+    private var longFast: some View {
         let snapshot = model.snapshot(at: .now)
-        return VStack(spacing: 12) {
-            Text(EmberText.endLongTitle).font(.emberDisplay(30))
-            Text(EmberText.endLongBody(hours: Int(snapshot.guardElapsedHours), isDry: snapshot.isDry))
-                .font(.emberText(16))
-            HoldToConfirmButton(title: String(localized: "HOLD TO END · I ATE"),
-                                accessibilityTitle: String(localized: "End fast, I ate")) {
-                model.confirmEndFast()
-            }
-            Text("Press and hold. Letting go early cancels.")
-                .font(.emberText(12))
-                .foregroundStyle(Theme.muted)
-            Button("Go back") { model.isConfirmingEnd = false }
-                .frame(maxWidth: .infinity, minHeight: 52)
-        }
-        .multilineTextAlignment(.center)
-        .padding(20)
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
-    }
-
-    private func content(_ snapshot: EmberSnapshot) -> some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                header
-                screen(snapshot)
-                VStack(spacing: 6) {
-                    if let start = snapshot.start {
-                        Text(start, style: .timer)
-                            .font(.system(size: 56, weight: .light).monospacedDigit())
-                            .multilineTextAlignment(.center)
-                    } else {
-                        Text(verbatim: "0:00").font(.system(size: 56, weight: .light).monospacedDigit())
-                            .foregroundStyle(Theme.muted)
-                    }
-                    Text(snapshot.title).font(.pixelLabel(.title3))
-                    Text(snapshot.subtitle)
-                        .font(.system(.body, design: .serif))
-                        .foregroundStyle(Theme.muted)
-                        .multilineTextAlignment(.center)
-                }
-                if let warning = snapshot.warning {
-                    Label(warning, systemImage: "exclamationmark.triangle.fill")
-                        .font(.callout.weight(.semibold))
-                        .foregroundStyle(.red)
-                }
-                if let progress = snapshot.progress {
-                    PixelMeter(progress: progress).frame(height: 10).padding(.horizontal, 24)
-                }
-                modePill(snapshot)
-                PowerSwitch(isOn: snapshot.isFasting) { on in
-                    Haptics.flip(on: on)
-                    if on || !snapshot.requiresEndConfirmation, snapshot.settings.sounds { Chiptune.play(on ? [523, 659, 784] : [784, 523]) }
-                    model.setFasting(on)
-                }
-                Button("I stopped eating earlier") { sheet = .backdate }
-                    .font(.footnote)
-                Text(EmberText.disclaimer)
-                    .font(.caption2)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(20)
-            .foregroundStyle(Theme.ink)
-        }
-        .onChange(of: snapshot.phase) { old, new in
-            if snapshot.settings.sounds, let old, let new, new > old { Chiptune.play([659, 880, 1047]) }
+        return LongFastSheet(hours: Int(snapshot.guardElapsedHours), isDry: snapshot.isDry) {
+            if snapshot.settings.sounds { Chiptune.play([784, 523]) }
+            model.confirmEndFast()
+            announceEnd()
+        } goBack: {
+            model.isConfirmingEnd = false
         }
     }
 
-    private var header: some View {
-        HStack {
-            Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "")
-                .font(.system(.title2, design: .serif).weight(.semibold))
-            Spacer()
-            Button { sheet = .settings } label: {
-                Image(systemName: "gearshape.fill").font(.title3).frame(width: 44, height: 44)
-            }
-            .accessibilityLabel(Text("Settings"))
+    private var earlyEndMessage: String {
+        switch ReligiousMode(presetID: model.selectedMode) {
+        case .ramadan?: return String(localized: "That's okay. Ramadan mode carries on tomorrow.")
+        case .jewish?: return String(localized: "That's okay. Health comes first.")
+        case .custom?, nil: return String(localized: "That's okay. Your window carries on next time.")
         }
     }
 
-    private func screen(_ snapshot: EmberSnapshot) -> some View {
-        let green = snapshot.settings.greenScreen
-        return PixelSpriteView(kind: SpriteKind(snapshot.phase), animated: true, greenScreen: green)
-            .padding(28)
-            .frame(maxWidth: 360)
-            .background(Theme.screen(green: green), in: RoundedRectangle(cornerRadius: 24))
-            .overlay(alignment: .bottomTrailing) {
-                if snapshot.settings.buddy {
-                    EmberBuddyView(phase: snapshot.phase, greenScreen: green)
-                        .frame(width: 48, height: 48)
-                        .padding(10)
-                }
-            }
-            .overlay(RoundedRectangle(cornerRadius: 24).stroke(Theme.ink.opacity(0.2), lineWidth: 6))
+    /// Only from the alert's "End fast". A fast that has meanwhile reached 24 hours is not
+    /// ended here: `setFasting` opens the hold-to-confirm instead.
+    private func endEarly() {
+        let snapshot = model.snapshot(at: .now)
+        if !snapshot.requiresEndConfirmation {
+            Haptics.flip(on: false)
+            if snapshot.settings.sounds { Chiptune.play([784, 523]) }
+            announceEnd()
+        }
+        model.setFasting(false)
     }
 
-    private func modePill(_ snapshot: EmberSnapshot) -> some View {
-        Button { sheet = .presets } label: {
-            HStack(spacing: 6) {
-                Text(snapshot.preset.name)
-                if let target = snapshot.targetHours {
-                    Text("· \(target)h")
-                }
-                Image(systemName: "chevron.up.chevron.down").font(.caption2)
-            }
-            .font(.pixelLabel(.footnote))
-            .padding(.horizontal, 16)
-            .frame(minHeight: 44)
-            .background(Theme.card, in: Capsule())
-        }
-        .buttonStyle(.plain)
+    private func announceEnd() {
+        AccessibilityNotification.Announcement(String(localized: "Timer stopped. I ate.")).post()
     }
-}
 
-/// A chunky hardware slide switch.
-struct PowerSwitch: View {
-    let isOn: Bool
-    let onChange: (Bool) -> Void
-
-    var body: some View {
-        Button { onChange(!isOn) } label: {
-            ZStack(alignment: isOn ? .trailing : .leading) {
-                RoundedRectangle(cornerRadius: 14).fill(isOn ? Theme.ember : Color.gray.opacity(0.35))
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(Theme.card)
-                    .shadow(radius: 2, y: 2)
-                    .frame(width: 66, height: 54)
-                    .overlay(Text(isOn ? "ON" : "OFF").font(.pixelLabel(.footnote)).foregroundStyle(Theme.ink))
-                    .padding(5)
-            }
-            .frame(width: 140, height: 64)
-            .animation(.snappy(duration: 0.2), value: isOn)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text("Fasting"))
-        .accessibilityValue(Text(isOn ? "ON" : "OFF"))
-        .accessibilityAddTraits(.isToggle)
+    private func dropStaleQuestions() {
+        guard !model.snapshot(at: .now).isFasting else { return }
+        model.isConfirmingEnd = false
+        confirmingEarly = false
     }
 }

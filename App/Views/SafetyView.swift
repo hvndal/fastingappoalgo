@@ -1,44 +1,57 @@
 import SwiftUI
 
+/// The first run when `isOnboarding`, otherwise the safety notes.
 struct SafetyView: View {
     var isOnboarding = false
-    @EnvironmentObject private var model: EmberModel
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section("Check with a doctor before fasting if you") {
-                    Text("Are pregnant or breastfeeding")
-                    Text("Have type 1 diabetes, or take insulin or diabetes medicine")
-                    Text("Have or had an eating disorder")
-                    Text("Are under 18")
-                    Text("Are older and frail, or have a long-term condition")
-                }
-                Section("Stop, eat and get help if you") {
-                    Text("Faint or nearly faint")
-                    Text("Feel confused")
-                    Text("Have chest pain or a racing heart")
-                    Text("Feel severe weakness")
-                }
-                Section("About this app") {
-                    Text("This is not a medical app. Phases are estimated windows based on elapsed time. Nothing is measured from your body.")
-                    Text("Always consult your doctor before making health decisions.")
-                }
-            }
-            .navigationTitle("Before you start")
-            .safeAreaInset(edge: .bottom) {
-                if isOnboarding {
-                    Button {
-                        model.acknowledgeSafety()
-                    } label: {
-                        Text("I understand").font(.headline).frame(maxWidth: .infinity, minHeight: 36)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .padding()
-                    .background(.bar)
-                }
-            }
+        if isOnboarding {
+            OnboardingView().interactiveDismissDisabled()
+        } else {
+            SafetyNotesView()
         }
-        .interactiveDismissDisabled(isOnboarding)
+    }
+}
+
+/// Free, and reachable from settings at any time.
+struct SafetyNotesView: View {
+    @EnvironmentObject private var model: EmberModel
+    @State private var showsWhenToStop = false
+
+    var body: some View {
+        ScreenScaffold(String(localized: "Safety notes")) {
+            ScreenWarningCard(title: String(localized: "Get help now if"),
+                              text: String(localized: "You feel faint or confused, have chest pain or a racing heart, or feel very weak."))
+            ScreenCard(border: Theme.danger, borderWidth: 2) {
+                Text("Ask a doctor first if you:")
+                    .font(.emberText(20, weight: .semibold, relativeTo: .title3))
+                    .foregroundStyle(Theme.danger)
+                    .accessibilityAddTraits(.isHeader)
+                DoctorFirstList()
+                Text(EmberText.doNotFast).font(.emberText(14, weight: .semibold))
+            }
+            note(String(localized: "Very long fasts"),
+                 String(localized: "At 72 hours, or 30 hours without water, we ask you to stop."))
+            // No food prompts inside a dry window.
+            if model.snapshot(at: .now).allowsDrinkPrompts {
+                note(String(localized: "Breaking a 36h+ fast"),
+                     String(localized: "Start light: broth or eggs before a heavy meal."))
+            }
+            Button { showsWhenToStop = true } label: {
+                ScreenLinkLabel(title: String(localized: "When to stop"))
+            }
+            .buttonStyle(.plain)
+            ScreenCaption(text: String(localized: "EmberState is not a medical app. Its times are estimates."))
+        }
+        .sheet(isPresented: $showsWhenToStop) { WhenToStopView() }
+    }
+
+    private func note(_ title: String, _ text: String) -> some View {
+        ScreenCard {
+            Text(title)
+                .font(.emberText(20, weight: .semibold, relativeTo: .title3))
+                .accessibilityAddTraits(.isHeader)
+            Text(text).font(.emberText(16))
+        }
     }
 }
