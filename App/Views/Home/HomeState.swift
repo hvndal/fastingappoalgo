@@ -239,7 +239,8 @@ struct HomeState {
     /// Religious modes show computed times, so they always carry the local-confirmation note.
     var caption: String {
         guard snapshot.preset.group == .religious else { return EmberText.caption }
-        return String(localized: "\(EmberText.confirmTimes) \(EmberText.exemptions) Not medical advice.")
+        // Two lines, so it clears the home indicator under the link.
+        return String(localized: "Confirm with your mosque, rabbi or community. Many traditions exempt the ill, pregnant or nursing. Not medical advice.")
     }
 
     var captionIsLong: Bool { snapshot.preset.group == .religious }

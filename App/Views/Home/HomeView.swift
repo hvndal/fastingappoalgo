@@ -323,7 +323,7 @@ struct HomeView: View {
         let width = wide ? layout.controlFrame.width : layout.size.width - 2 * layout.margin
         // A longer caption grows upward from nearer the bottom edge.
         let bottom: CGFloat = wide ? (state.captionIsLong ? 8 : 27)
-            : (state.captionIsLong ? 16 : layout.isShort ? 34 : 38)
+            : (state.captionIsLong ? 28 : layout.isShort ? 34 : 38)
         return VStack(spacing: 5) {
             if !wide && !layout.isShort && hasLink(state) {
                 link(state, color: Theme.gold)

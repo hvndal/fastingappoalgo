@@ -124,10 +124,10 @@ struct SkyWorldCanvas: View, Equatable {
         case .dawn:
             sun(context, origin, Color(hex: 0xF6C667))
         case .sunset:
-            stars(context, count: 22)
+            stars(context, Self.sunsetStars)
             sun(context, origin, Color(hex: 0xF6C667))
         case .night:
-            stars(context, count: 46)
+            stars(context, Self.nightStars)
             // Crescent: each row is (first column, last column + 1).
             let rows: [(Int, Int)] = [(3, 4), (1, 4), (1, 3), (0, 3), (0, 3), (0, 4), (0, 4), (1, 6),
                                       (1, 9), (3, 7)]
@@ -158,17 +158,30 @@ struct SkyWorldCanvas: View, Equatable {
         ], Color(hex: 0xF6F4EA))
     }
 
-    /// Fixed positions from the star's number, so they never jump between redraws.
-    private func stars(_ context: GraphicsContext, count: Int) {
-        let height = max(1, hillsTop - 24)
+    /// The clusters drawn on the 402 x 874 frame, as x, y and side. The sunset sky shows the
+    /// right-hand column only.
+    private static let nightStars: [(CGFloat, CGFloat, CGFloat)] = [
+        (302, 88, 3), (310, 92, 3), (318, 96, 3), (207, 107, 3), (215, 111, 3), (304, 160, 3),
+        (312, 164, 3), (320, 168, 3), (306, 232, 6), (314, 236, 3), (322, 240, 3), (308, 304, 3),
+        (316, 308, 6),
+    ]
+    private static let sunsetStars: [(CGFloat, CGFloat, CGFloat)] = [
+        (318, 96, 3), (320, 168, 3), (314, 236, 3), (322, 240, 3), (316, 308, 6),
+    ]
+
+    /// Right-hand stars keep their distance from the edge and heights follow the hills, so they
+    /// sit as drawn at any size. A wide sky gets the pattern a second time, further left.
+    private func stars(_ context: GraphicsContext, _ drawn: [(CGFloat, CGFloat, CGFloat)]) {
+        let down = hillsTop / 358
         var rects: [CGRect] = []
-        for index in 0..<count {
-            let x = (CGFloat((index * 197 + 61) % 397) / 397 * size.width / 3).rounded(.down) * 3
-            let y = (CGFloat((index * 131 + 17) % 251) / 251 * height / 3).rounded(.down) * 3
-            let side: CGFloat = index % 7 == 0 ? 6 : 3
-            let star = CGRect(x: x, y: y, width: side, height: side)
-            if !skyText.contains(where: { $0.intersects(star.insetBy(dx: -4, dy: -4)) }) {
-                rects.append(star)
+        for shift in kind == .phone ? [0] : [0, CGFloat(250)] {
+            for star in drawn {
+                let x = star.0 > 250 ? size.width - (402 - star.0) - shift
+                    : (star.0 / 402 * size.width).rounded() - shift / 2
+                let rect = CGRect(x: x, y: (star.1 * down).rounded(), width: star.2, height: star.2)
+                if !skyText.contains(where: { $0.intersects(rect.insetBy(dx: -4, dy: -4)) }) {
+                    rects.append(rect)
+                }
             }
         }
         context.fillCells(rects, Color(hex: 0xF6F4EA))

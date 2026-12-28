@@ -325,7 +325,7 @@ private struct StarsView: View {
 
     private static let stars: [CGRect] = [
         CGRect(x: 24, y: 48, width: 3, height: 3), CGRect(x: 180, y: 60, width: 3, height: 3),
-        CGRect(x: 168, y: 22, width: 6, height: 6), CGRect(x: 40, y: 22, width: 3, height: 3),
+        CGRect(x: 192, y: 46, width: 6, height: 6), CGRect(x: 40, y: 22, width: 3, height: 3),
         CGRect(x: 14, y: 82, width: 3, height: 3),
     ]
 

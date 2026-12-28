@@ -315,6 +315,8 @@ struct WallpaperView: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Theme.paper.ignoresSafeArea())
         .navigationTitle("Timeline wallpaper")
         .task(id: colorScheme) {
             image = WallpaperContent.png(for: model.snapshot(at: .now), paper: colorScheme == .light)

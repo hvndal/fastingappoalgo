@@ -24,6 +24,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD" || true
           grep -q "BUILD SUCCEEDED" build.log || { grep -B2 -A4 "error:" build.log | head -300; tail -40 build.log; exit 1; }
           grep -E "\.swift:[0-9]+:[0-9]+: warning:" build.log | sed 's|.*/fastingappoalgo/||' | sort -u | head -80 || true
+      # What Xcode would write into the string catalog, so it can be committed from the artifact.
+      - name: Extract strings
+        run: |
+          mkdir -p build/shots
+          cp Shared/Localizable.xcstrings build/shots/
+          find build/dd/Build/Intermediates.noindex -name '*.stringsdata' -print0 \
+            | xargs -0 xcrun xcstringstool sync build/shots/Localizable.xcstrings --stringsdata
       - name: Screenshots on the simulators
         run: ci/screenshots.sh build/dd build/shots
       - name: Upload screenshots

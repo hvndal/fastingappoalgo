@@ -51,6 +51,8 @@ struct LargeTextHome: View {
                            skyText: [CGRect(x: 0, y: 0, width: width, height: safeTop + 56)])
                 .equatable()
             HomeHeader(color: Color(hex: sky.palette(dark: dark).text)) { actions.open(.settings) }
+                // The name stops growing before it runs into the settings button.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .padding(.horizontal, 20)
                 .frame(minHeight: 56)
                 .padding(.top, safeTop)

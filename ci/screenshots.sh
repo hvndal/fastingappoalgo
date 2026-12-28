@@ -46,7 +46,10 @@ shot() {
     fi
     sleep 6
     xcrun simctl io "$udid" screenshot "$out/$name.png" >/dev/null 2>&1
-    if xcrun simctl spawn "$udid" launchctl list | grep -q "$id"; then
+    # Read the whole list first: grep -q on a pipe fails under pipefail even when it matches.
+    local running
+    running=$(xcrun simctl spawn "$udid" launchctl list)
+    if grep -q "$id" <<<"$running"; then
         echo "$name: ok" >> "$report"
     else
         echo "$name: NOT RUNNING (crashed?)" >> "$report"
@@ -68,11 +71,11 @@ if [ -n "$phone" ]; then
     shot "$phone" $bundle warmup -EmberDemo eating
     rm -f "$out/warmup.png"
     p() { shot "$phone" $bundle "$@"; }
-    p home-eating -EmberDemo eating -EmberDemoSky dawn
-    p home-2h -EmberDemo 2h -EmberDemoSky day
-    p home-9h -EmberDemo 9h -EmberDemoSky day
-    p home-15h -EmberDemo 15h -EmberDemoSky sunset
-    p home-21h -EmberDemo 21h -EmberDemoSky night
+    p home-eating -EmberDemo eating -EmberDemoSky day
+    p home-2h -EmberDemo 2h -EmberDemoSky sunset
+    p home-9h -EmberDemo 9h -EmberDemoSky dawn
+    p home-15h -EmberDemo 15h -EmberDemoSky day
+    p home-21h -EmberDemo 21h -EmberDemoSky sunset
     p home-30h -EmberDemo 30h -EmberDemoSky night
     p home-dry -EmberDemo dry -EmberDemoSky day
     p home-ramadan -EmberDemo ramadan -EmberDemoSky day

@@ -76,7 +76,9 @@ enum FastController {
         if ReligiousMode(presetID: store.selectedMode) != nil { store.religiousEndedAt = snapshot.now }
         await refresh()
         #if os(iOS)
-        if ReminderPlan.needsRefeedNote(elapsedHours: ended.elapsedHours) {
+        // No food note while a dry window is still open.
+        if ReminderPlan.needsRefeedNote(elapsedHours: ended.elapsedHours)
+            && EmberSnapshot.current().allowsDrinkPrompts {
             await NotificationScheduler.sendRefeedNote()
         }
         #endif

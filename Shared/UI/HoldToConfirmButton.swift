@@ -90,6 +90,8 @@ struct HoldToConfirmButton: View {
     /// A tick at each quarter of the hold, and a firmer one when it completes.
     @MainActor
     private static func haptic(done: Bool) {
+        // The "Haptics" switch in settings (Haptics.enabledKey), on unless turned off.
+        guard UserDefaults.standard.object(forKey: "haptics") as? Bool ?? true else { return }
         #if os(watchOS)
         WKInterfaceDevice.current().play(done ? .stop : .click)
         #else

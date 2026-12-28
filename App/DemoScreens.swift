@@ -34,7 +34,7 @@ struct DemoScreens: ViewModifier {
         case "whentostop": WhenToStopView()
         case "backdate": BackdateView()
         case "safety": SafetyView()
-        case "wallpaper": WallpaperView()
+        case "wallpaper": NavigationStack { WallpaperView() }
         case "unwell": ReligiousUnwellSheet()
         case "breakfast": BreakFastView(elapsedHours: 40) { shown = nil }
         default: EmptyView()
