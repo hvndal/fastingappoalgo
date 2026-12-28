@@ -223,6 +223,9 @@
     "%@, past your target" : {
 
     },
+    "%@. Estimate only." : {
+
+    },
     "%@. Show details" : {
 
     },
@@ -2484,7 +2487,13 @@
     "Suhoor reminder" : {
 
     },
+    "Sun times could not be worked out here." : {
+
+    },
     "Sun times could not be worked out here. Try a nearby city." : {
+
+    },
+    "Sun times could not be worked out for your city." : {
 
     },
     "Sun times need a place. Add one below, or choose set times." : {

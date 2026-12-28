@@ -200,9 +200,11 @@ struct TimeUntilFastEndsIntent: AppIntent {
             return ("\(snapshot.elapsedText) in. \(warning)", plain)
         }
         if mode != nil && snapshot.religious == nil {
-            return snapshot.religiousSettings.place == nil
-                ? ("Open EmberState and pick your city to get the times.", plain)
-                : ("Sun times could not be worked out for your city.", plain)
+            // Two plain returns, so that Xcode puts both sentences in the string catalog.
+            if snapshot.religiousSettings.place == nil {
+                return ("Open EmberState and pick your city to get the times.", plain)
+            }
+            return ("Sun times could not be worked out for your city.", plain)
         }
         // Counting down, and the answer when the user ate before the window ended.
         if let window = snapshot.religious?.current {
