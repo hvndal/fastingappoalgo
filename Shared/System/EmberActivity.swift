@@ -5,6 +5,8 @@ struct EmberActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         var phaseRaw: Int
         var nextChange: Date?
+        /// A dry fast shows no stage name and no drink or salt wording.
+        var isDry: Bool?
 
         var phase: FastingPhase { FastingPhase(rawValue: phaseRaw) ?? .fed }
     }
@@ -22,9 +24,12 @@ enum LiveActivityController {
             await end(activities)
             return
         }
-        let next = PhaseEngine.nextChange(start: start, now: snapshot.now, heavyCarbs: snapshot.heavyCarbs)
-        let state = EmberActivityAttributes.ContentState(phaseRaw: phase.rawValue, nextChange: next?.date)
-        let content = ActivityContent(state: state, staleDate: next?.date)
+        // A dry fast has no stages to announce: it goes stale when its window ends.
+        let next = snapshot.isDry ? snapshot.religious?.current?.end
+            : PhaseEngine.nextChange(start: start, now: snapshot.now, heavyCarbs: snapshot.heavyCarbs)?.date
+        let state = EmberActivityAttributes.ContentState(phaseRaw: phase.rawValue, nextChange: next,
+                                                         isDry: snapshot.isDry)
+        let content = ActivityContent(state: state, staleDate: next)
 
         let current = activities.first {
             $0.activityState != .ended && $0.activityState != .dismissed

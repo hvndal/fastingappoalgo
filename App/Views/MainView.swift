@@ -21,9 +21,32 @@ struct MainView: View {
             case .backdate: BackdateView()
             }
         }
+        .sheet(isPresented: $model.isConfirmingEnd) { endLongFast }
         .fullScreenCover(isPresented: Binding(get: { !model.safetyAcknowledged }, set: { _ in })) {
             SafetyView(isOnboarding: true)
         }
+    }
+
+    private var endLongFast: some View {
+        let snapshot = model.snapshot(at: .now)
+        return VStack(spacing: 12) {
+            Text(EmberText.endLongTitle).font(.emberDisplay(30))
+            Text(EmberText.endLongBody(hours: Int(snapshot.guardElapsedHours), isDry: snapshot.isDry))
+                .font(.emberText(16))
+            HoldToConfirmButton(title: String(localized: "HOLD TO END · I ATE"),
+                                accessibilityTitle: String(localized: "End fast, I ate")) {
+                model.confirmEndFast()
+            }
+            Text("Press and hold. Letting go early cancels.")
+                .font(.emberText(12))
+                .foregroundStyle(Theme.muted)
+            Button("Go back") { model.isConfirmingEnd = false }
+                .frame(maxWidth: .infinity, minHeight: 52)
+        }
+        .multilineTextAlignment(.center)
+        .padding(20)
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
     }
 
     private func content(_ snapshot: EmberSnapshot) -> some View {
@@ -41,7 +64,7 @@ struct MainView: View {
                             .foregroundStyle(Theme.muted)
                     }
                     Text(snapshot.title).font(.pixelLabel(.title3))
-                    Text(snapshot.preset.isDry && snapshot.isFasting ? EmberText.drySubtitle : snapshot.subtitle)
+                    Text(snapshot.subtitle)
                         .font(.system(.body, design: .serif))
                         .foregroundStyle(Theme.muted)
                         .multilineTextAlignment(.center)
@@ -57,7 +80,7 @@ struct MainView: View {
                 modePill(snapshot)
                 PowerSwitch(isOn: snapshot.isFasting) { on in
                     Haptics.flip(on: on)
-                    if snapshot.settings.sounds { Chiptune.play(on ? [523, 659, 784] : [784, 523]) }
+                    if on || !snapshot.requiresEndConfirmation, snapshot.settings.sounds { Chiptune.play(on ? [523, 659, 784] : [784, 523]) }
                     model.setFasting(on)
                 }
                 Button("I stopped eating earlier") { sheet = .backdate }

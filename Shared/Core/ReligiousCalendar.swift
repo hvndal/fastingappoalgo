@@ -37,6 +37,11 @@ public struct FastWindow: Equatable, Sendable {
     public let start: Date
     public let end: Date
 
+    public init(start: Date, end: Date) {
+        self.start = start
+        self.end = end
+    }
+
     public func contains(_ date: Date) -> Bool { date >= start && date < end }
 }
 
@@ -79,11 +84,26 @@ public enum ReligiousCalendar {
             let eve = civil.date(byAdding: .day, value: -1, to: day) ?? day
             start = Solar.time(on: eve, at: place, zenith: Solar.horizonZenith, edge: .setting, calendar: civil)
         } else {
-            start = Solar.time(on: day, at: place, zenith: 90 + jewishDawnDepression, edge: .rising, calendar: civil)
+            start = dawn(on: day, at: place, depression: jewishDawnDepression, calendar: civil)
         }
         let end = Solar.time(on: day, at: place, zenith: 90 + nightfallDepression, edge: .setting, calendar: civil)
         guard let start, let end else { return nil }
         return FastWindow(start: start, end: end)
+    }
+
+    /// Far from the equator the summer sky never gets dark enough for dawn to be defined.
+    /// The common "one seventh of the night before sunrise" rule is used there instead.
+    static func dawn(on day: Date, at place: Coordinate, depression: Double, calendar: Calendar) -> Date? {
+        if let dawn = Solar.time(on: day, at: place, zenith: 90 + depression, edge: .rising, calendar: calendar) {
+            return dawn
+        }
+        let eve = calendar.date(byAdding: .day, value: -1, to: day) ?? day
+        guard let sunrise = Solar.time(on: day, at: place, zenith: Solar.horizonZenith,
+                                       edge: .rising, calendar: calendar),
+              let sunset = Solar.time(on: eve, at: place, zenith: Solar.horizonZenith,
+                                      edge: .setting, calendar: calendar)
+        else { return nil }
+        return sunrise.addingTimeInterval(-sunrise.timeIntervalSince(sunset) / 7)
     }
 
     public static func isRamadan(_ date: Date, timeZone: TimeZone) -> Bool {
@@ -96,8 +116,7 @@ public enum ReligiousCalendar {
     public static func ramadanWindow(on date: Date, at place: Coordinate, method: PrayerMethod,
                                      timeZone: TimeZone) -> FastWindow? {
         let civil = gregorian(timeZone)
-        guard let dawn = Solar.time(on: date, at: place, zenith: 90 + method.fajrDepression,
-                                    edge: .rising, calendar: civil),
+        guard let dawn = dawn(on: date, at: place, depression: method.fajrDepression, calendar: civil),
               let sunset = Solar.time(on: date, at: place, zenith: Solar.horizonZenith,
                                       edge: .setting, calendar: civil)
         else { return nil }

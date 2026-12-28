@@ -14,6 +14,7 @@ No accounts, no server, no history. Not a medical app.
 | `App/` | Screens, StoreKit 2, timeline wallpaper, Siri phrases |
 | `Widgets/` | Home, StandBy and Lock Screen widgets, Live Activity, Control |
 | `Shared/` | Phase logic, App Group store, sprites, intents, notifications |
+| `Shared/Fonts/` | Silkscreen, Sofia Sans Extra Condensed and Instrument Sans, with their OFL licences |
 | `design/sprites.py` | Source of the pixel art and app icon. Run it after editing |
 | `Tests/` | Logic tests: `swift test` |
 

@@ -8,25 +8,37 @@ enum NotificationScheduler {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    /// Replaces every pending Ember notification with the plan for this fast.
+    /// Replaces every pending Ember notification with the plan for this fast and, in a
+    /// religious or custom mode, for the coming windows.
     static func reschedule(for snapshot: EmberSnapshot, unlocked: Bool) async {
         await cancelAll()
-        guard let start = snapshot.start, !snapshot.preset.isInfoOnly else { return }
+        guard !snapshot.preset.isInfoOnly else { return }
         let settings = snapshot.settings
+        let religious = snapshot.religiousSettings
+        let mode = ReligiousMode(presetID: snapshot.preset.id)
+        let windows = mode.map {
+            ReligiousSchedule.windows($0, settings: religious, endingAfter: snapshot.now,
+                                      limit: ReminderPlan.windowsAhead)
+        } ?? []
         let options = ReminderOptions(
             phaseAlerts: settings.phaseAlerts,
             electrolytes: settings.electrolytes,
             electrolyteHours: unlocked ? settings.electrolyteHours : ReminderOptions.defaultElectrolyteHours,
             heavyCarbs: snapshot.heavyCarbs,
-            isDryFast: snapshot.preset.isDry)
+            isDryFast: snapshot.isDry)
+        let plan = ReminderPlan.schedule(
+            fastStart: snapshot.start, openWindow: snapshot.religious?.open, windows: windows, options: options,
+            startLeadMinutes: religious.startReminder ? mode?.startLeadMinutes : nil,
+            remindAtEnd: religious.endReminder, now: snapshot.now)
 
         let center = UNUserNotificationCenter.current()
-        for reminder in ReminderPlan.reminders(options) {
-            let delay = start.addingTimeInterval(reminder.hour * 3600).timeIntervalSinceNow
+        for reminder in plan {
+            let delay = reminder.date.timeIntervalSinceNow
             guard delay > 1 else { continue }
             let request = UNNotificationRequest(
                 identifier: reminder.id,
-                content: content(for: reminder.kind),
+                content: content(for: reminder, isDry: snapshot.isDry, mode: mode,
+                                 timeZone: religious.place?.timeZone ?? .current),
                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false))
             try? await center.add(request)
         }
@@ -44,7 +56,47 @@ enum NotificationScheduler {
             trigger: UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)))
     }
 
-    private static func content(for kind: ReminderKind) -> UNMutableNotificationContent {
+    /// For a control or Action button, which cannot ask for confirmation itself.
+    static func sendHoldToEndNote() async {
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Fast still running")
+        content.body = String(localized: "This fast is over 24 hours. Open the app and hold to end it.")
+        content.sound = .default
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(
+            identifier: "ember.longend", content: content,
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
+    }
+
+    private static func content(for reminder: ScheduledReminder, isDry: Bool, mode: ReligiousMode?,
+                                timeZone: TimeZone) -> UNMutableNotificationContent {
+        guard let window = reminder.window else { return content(for: reminder.kind, isDry: isDry) }
+        var style = Date.FormatStyle(date: .omitted, time: .shortened)
+        style.timeZone = timeZone
+        let note = UNMutableNotificationContent()
+        note.sound = .default
+        let starting = reminder.kind == .windowStarting
+        switch mode {
+        case .ramadan?:
+            note.title = starting ? String(localized: "Suhoor ends soon") : String(localized: "Iftar")
+            note.body = starting
+                ? String(localized: "Dawn is at \(window.start.formatted(style)). Confirm with your mosque.")
+                : String(localized: "The sun has set. You can eat now. Tap I ATE when you break your fast. Confirm times with your mosque.")
+        case .jewish?:
+            note.title = starting ? String(localized: "The fast begins soon") : String(localized: "Nightfall")
+            note.body = starting
+                ? String(localized: "Begins at \(window.start.formatted(style)). Confirm with your rabbi or community. Many traditions exempt people who are ill, pregnant or nursing.")
+                : String(localized: "The fast has ended. Tap I ATE when you eat. Confirm times with your rabbi or community.")
+        case .custom?, nil:
+            note.title = starting ? String(localized: "Your window starts soon")
+                : String(localized: "Your window has ended")
+            note.body = starting
+                ? String(localized: "Starts at \(window.start.formatted(style)).")
+                : String(localized: "You can eat now. Tap I ATE when you do.")
+        }
+        return note
+    }
+
+    private static func content(for kind: ReminderKind, isDry: Bool = false) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         switch kind {
         case .phase(let phase):
@@ -61,8 +113,12 @@ enum NotificationScheduler {
             content.sound = .default
         case .stop:
             content.title = String(localized: "Time to check in")
-            content.body = String(localized: "This is a very long fast. Consider eating now, and call a doctor if you feel unwell.")
+            content.body = isDry ? EmberText.dryStop
+                : String(localized: "This is a very long fast. Consider eating now, and call a doctor if you feel unwell.")
             content.sound = .default
+        case .windowStarting, .windowEnding:
+            // These always carry their window and are written above.
+            break
         }
         return content
     }

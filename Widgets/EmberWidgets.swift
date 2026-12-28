@@ -29,17 +29,29 @@ struct EmberProvider: TimelineProvider {
         completion(entry(at: .now))
     }
 
-    /// One entry now, then every 30 minutes and at every phase change for two days.
+    /// One entry now, then every 30 minutes, at every phase change and at every religious or
+    /// custom window boundary for two days.
     func getTimeline(in context: Context, completion: @escaping (Timeline<EmberEntry>) -> Void) {
         let now = Date.now
-        var dates: Set<Date> = [now]
-        if let start = SharedStore.shared.startTime {
-            dates.formUnion((1...96).map { now.addingTimeInterval(Double($0) * 1800) })
-            let heavy = SharedStore.shared.lastMealHeavyCarbs
-            dates.formUnion(FastingPhase.allCases
-                .map { PhaseEngine.date(of: $0, start: start, heavyCarbs: heavy) }
-                .filter { $0 > now && $0 < now.addingTimeInterval(48 * 3600) })
+        let horizon = now.addingTimeInterval(48 * 3600)
+        let snapshot = EmberSnapshot.current(at: now)
+        var boundaries: [Date] = []
+        if let mode = ReligiousMode(presetID: snapshot.preset.id) {
+            let carry = ReligiousSchedule.carryHours * 3600
+            boundaries = ReligiousSchedule.windows(mode, settings: snapshot.religiousSettings,
+                                                   endingAfter: now.addingTimeInterval(-carry), limit: 4)
+                .flatMap { [$0.start, $0.end, $0.end.addingTimeInterval(carry)] }
         }
+        var dates: Set<Date> = [now]
+        // A window can open while the app is closed, so a mode with windows keeps ticking.
+        if snapshot.isFasting || !boundaries.isEmpty {
+            dates.formUnion((1...96).map { now.addingTimeInterval(Double($0) * 1800) })
+        }
+        if let start = snapshot.start {
+            boundaries += FastingPhase.allCases
+                .map { PhaseEngine.date(of: $0, start: start, heavyCarbs: snapshot.heavyCarbs) }
+        }
+        dates.formUnion(boundaries.filter { $0 > now && $0 < horizon })
         completion(Timeline(entries: dates.sorted().map(entry(at:)), policy: .atEnd))
     }
 }
@@ -63,7 +75,7 @@ struct EmberStatusView: View {
 
     private var snapshot: EmberSnapshot { entry.snapshot }
     private var green: Bool { snapshot.settings.greenScreen }
-    private var kind: SpriteKind { SpriteKind(snapshot.phase) }
+    private var kind: SpriteKind { snapshot.isDryFasting ? .crescentLantern : SpriteKind(snapshot.phase) }
 
     var body: some View {
         Group {

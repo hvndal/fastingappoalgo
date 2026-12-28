@@ -18,6 +18,6 @@ struct EmberControl: ControlWidget {
     struct Provider: ControlValueProvider {
         var previewValue: Bool { false }
 
-        func currentValue() async throws -> Bool { SharedStore.shared.startTime != nil }
+        func currentValue() async throws -> Bool { EmberSnapshot.current().isFasting }
     }
 }

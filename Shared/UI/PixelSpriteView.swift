@@ -2,6 +2,8 @@ import SwiftUI
 
 enum SpriteKind {
     case idle, fed, settling, fatBurn, ketosis, deep
+    /// Home v2 stations: the pot you eat from, the fire not yet lit, the long fast and the dry fast.
+    case soupPot, unlitLogs, cautionLamp, crescentLantern
 
     init(_ phase: FastingPhase?) {
         switch phase {
@@ -14,6 +16,33 @@ enum SpriteKind {
         }
     }
 
+    /// What stands at the "Not eating" end: unlit logs while eating, a lantern for a dry fast,
+    /// a caution lamp from 24 hours, otherwise the stage fire.
+    static func station(for snapshot: EmberSnapshot) -> SpriteKind {
+        guard snapshot.isFasting else { return .unlitLogs }
+        if snapshot.isDry { return .crescentLantern }
+        if EndGuard.requiresConfirmation(elapsedHours: snapshot.elapsedHours) { return .cautionLamp }
+        return SpriteKind(snapshot.phase)
+    }
+
+    /// The sprite this one slowly turns into. Nil from ketosis on: the art never counts down
+    /// toward a 24 hour fast.
+    var next: SpriteKind? {
+        switch self {
+        case .fed: return .settling
+        case .settling: return .fatBurn
+        case .fatBurn: return .ketosis
+        default: return nil
+        }
+    }
+
+    /// Frame `index` blended `morph` of the way into the next sprite.
+    func frame(_ index: Int, morph: Double = 0) -> [String] {
+        let rows = frames[index % frames.count]
+        guard morph > 0, let next else { return rows }
+        return Morph.blend(rows, next.frames[index % next.frames.count], progress: morph)
+    }
+
     var frames: [[String]] {
         switch self {
         case .idle: return SpriteData.idle
@@ -22,6 +51,10 @@ enum SpriteKind {
         case .fatBurn: return SpriteData.fatBurn
         case .ketosis: return SpriteData.ketosis
         case .deep: return SpriteData.deep
+        case .soupPot: return SpriteData.soupPot
+        case .unlitLogs: return SpriteData.unlitLogs
+        case .cautionLamp: return SpriteData.cautionLamp
+        case .crescentLantern: return SpriteData.crescentLantern
         }
     }
 }
@@ -67,19 +100,20 @@ struct PixelSpriteView: View {
     let kind: SpriteKind
     var animated = false
     var greenScreen = false
+    /// Progress toward the next stage sprite, from `Morph.progress`.
+    var morph = 0.0
 
     @Environment(\.isLuminanceReduced) private var dimmed
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let frames = kind.frames
-        if animated && !dimmed && !reduceMotion && frames.count > 1 {
+        if animated && !dimmed && !reduceMotion && kind.frames.count > 1 {
             TimelineView(.periodic(from: .now, by: 0.45)) { timeline in
-                let index = Int(timeline.date.timeIntervalSinceReferenceDate / 0.45) % frames.count
-                PixelGrid(rows: frames[index], greenScreen: greenScreen)
+                let index = Int(timeline.date.timeIntervalSinceReferenceDate / 0.45) % kind.frames.count
+                PixelGrid(rows: kind.frame(index, morph: morph), greenScreen: greenScreen)
             }
         } else {
-            PixelGrid(rows: frames[0], greenScreen: greenScreen, outline: dimmed)
+            PixelGrid(rows: kind.frame(0, morph: morph), greenScreen: greenScreen, outline: dimmed)
         }
     }
 }

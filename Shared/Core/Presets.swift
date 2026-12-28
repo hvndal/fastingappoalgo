@@ -24,6 +24,11 @@ public struct Preset: Identifiable, Equatable, Sendable {
 
     /// Longer than a day: the app asks the user to check with a doctor first.
     public var needsDoctorConfirmation: Bool { (targetHours ?? 0) > 24 && !isDry }
+
+    /// The same style with the dry rule switched, for a custom window that allows water.
+    public func dry(_ isDry: Bool) -> Preset {
+        Preset(id, group, targetHours, dry: isDry, info: isInfoOnly)
+    }
 }
 
 public enum Presets {
@@ -41,6 +46,8 @@ public enum Presets {
         Preset("42h", .extended, 42), Preset("48h", .extended, 48), Preset("72h", .extended, 72),
         Preset("ramadan", .religious, 14, dry: true), Preset("yom-kippur", .religious, 25, dry: true),
         Preset("ekadashi", .religious, 24, dry: true), Preset("paryushan", .religious, 24, dry: true),
+        Preset(ReligiousMode.jewishFastsID, .religious, dry: true),
+        Preset(ReligiousMode.customWindowID, .religious, dry: true),
         Preset("lent", .religious, info: true), Preset("navratri", .religious, info: true),
         Preset("orthodox", .religious, info: true),
         Preset("fmd", .withFood, info: true), Preset("psmf", .withFood, info: true),

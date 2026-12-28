@@ -5,11 +5,20 @@ import SwiftUI
 final class EmberModel: ObservableObject {
     private let store = SharedStore.shared
 
+    /// The timer the user started. For what is running, read `snapshot(at:)`.
     @Published private(set) var startTime: Date?
     @Published private(set) var selectedMode = Presets.openID
     @Published private(set) var heavyCarbs = false
     @Published private(set) var settings = EmberSettings()
+    @Published private(set) var religious = ReligiousSettings()
+    @Published private(set) var religiousSince: Date?
+    @Published private(set) var religiousEndedAt: Date?
     @Published private(set) var safetyAcknowledged = false
+    /// Set when "I ate" was tapped on a fast of 24 hours or more: show a hold-to-confirm
+    /// that calls `confirmEndFast()`.
+    @Published var isConfirmingEnd = false
+    /// The fast just ended, for an "Undo".
+    @Published private(set) var lastEnded: FastController.EndedFast?
 
     init() { reload() }
 
@@ -18,41 +27,102 @@ final class EmberModel: ObservableObject {
         selectedMode = store.selectedMode
         heavyCarbs = store.lastMealHeavyCarbs
         settings = store.settings
+        religious = store.religious
+        religiousSince = store.religiousSince
+        religiousEndedAt = store.religiousEndedAt
         safetyAcknowledged = store.safetyAcknowledged
     }
 
     func snapshot(at date: Date) -> EmberSnapshot {
-        EmberSnapshot(start: startTime, now: date, heavyCarbs: heavyCarbs,
-                      preset: Presets.preset(id: selectedMode),
-                      targetHours: Presets.targetHours(id: selectedMode, customHours: settings.customHours),
-                      settings: settings)
+        EmberSnapshot.make(at: date, manualStart: startTime, heavyCarbs: heavyCarbs, mode: selectedMode,
+                           settings: settings, religious: religious,
+                           religiousSince: religiousSince, religiousEndedAt: religiousEndedAt)
     }
 
+    /// The switch. `false` is "I ate"; on a long fast it only asks, by setting `isConfirmingEnd`.
     func setFasting(_ on: Bool) {
-        startTime = on ? .now : nil
-        Task {
-            if on {
+        let snapshot = snapshot(at: .now)
+        guard on != snapshot.isFasting else { return }
+        if on {
+            startTime = .now
+            lastEnded = nil
+            Task {
                 _ = await NotificationScheduler.requestAuthorization()
                 await FastController.start()
+                reload()
+            }
+        } else if snapshot.requiresEndConfirmation {
+            isConfirmingEnd = true
+        } else {
+            showEnded()
+            Task { record(await FastController.end()) }
+        }
+    }
+
+    /// Only from a completed hold-to-confirm.
+    func confirmEndFast() {
+        isConfirmingEnd = false
+        showEnded()
+        Task { record(await FastController.endAfterConfirmation()) }
+    }
+
+    func undoEnd() {
+        guard let ended = lastEnded else { return }
+        lastEnded = nil
+        Task {
+            await FastController.undo(ended)
+            reload()
+        }
+    }
+
+    func forgetEnded() { lastEnded = nil }
+
+    private func showEnded() {
+        startTime = nil
+        religiousEndedAt = .now
+    }
+
+    private func record(_ outcome: FastController.EndOutcome) {
+        switch outcome {
+        case .ended(let ended): lastEnded = ended
+        case .needsConfirmation: isConfirmingEnd = true
+        case .notFasting: break
+        }
+        reload()
+    }
+
+    /// "I actually ate at 8pm." Returns false, changing nothing, when this would shorten a long
+    /// fast and `confirmed` is false.
+    @discardableResult
+    func backdate(to date: Date, confirmed: Bool = false) -> Bool {
+        let date = min(date, .now)
+        if !confirmed, let current = startTime,
+           EndGuard.startChangeRequiresConfirmation(current: current, proposed: date, now: .now) {
+            return false
+        }
+        startTime = date
+        Task {
+            if confirmed {
+                await FastController.startAfterConfirmation(at: date)
             } else {
-                await FastController.end()
+                await FastController.start(at: date)
             }
             reload()
         }
-    }
-
-    /// "I actually ate at 8pm."
-    func backdate(to date: Date) {
-        startTime = min(date, .now)
-        Task {
-            await FastController.start(at: date)
-            reload()
-        }
+        return true
     }
 
     func select(_ preset: Preset) {
-        selectedMode = preset.id
         store.selectedMode = preset.id
+        reload()
+        apply()
+    }
+
+    func updateReligious(_ change: (inout ReligiousSettings) -> Void) {
+        var changed = religious
+        change(&changed)
+        store.religious = changed
+        reload()
         apply()
     }
 
